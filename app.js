@@ -324,7 +324,7 @@
     return { txt: A + (pre || '') + fmt(va) + (vb == null ? '' : '–' + fmt(vb)) + B, rest: unitFix(rest, vb == null ? va : vb) };
   }
   // כמויות נוספות בתוך השורה: ״ב-3 כפות שמן״, ״(300 גרם)״, ״וחצי כוס שמן״, ״או 2 שקיות״
-  var RE_IN = new RegExp('(^|[\\s(])(כ-|ב-|ו־|ו-)?' + NUM + '(?:\\s*–\\s*' + NUM + ')?(?=[\\s,)])', 'g');
+  var RE_IN = new RegExp('(^|[\\s(])(כ-|ב-|ו־|ו-|מ־|מ-)?' + NUM + '(?:\\s*–\\s*' + NUM + ')?(?=[\\s,)])', 'g');
   var RE_W = /(^|\s)(ו|ב|עם\s)?(חצי\s|רבע\s|שמינית\s)?(כוס|כף|כפית)(?=[\s,]|$)/g;
   function inner(t, k) {
     var out = '', last = 0, m;
