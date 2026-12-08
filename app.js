@@ -239,7 +239,7 @@
   function listItems(arr, render) {
     var n = 0;
     return (arr || []).map(function (s, i) {
-      if (s.charAt(0) === '#') return '<div class="sub-head">' + tx(s.slice(1)) + '</div>';
+      if (s.charAt(0) === '#') { n = 0; return '<div class="sub-head">' + tx(s.slice(1)) + '</div>'; }
       n++; return render(s, i, n);
     }).join('');
   }
