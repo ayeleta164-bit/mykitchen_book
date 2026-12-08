@@ -122,7 +122,9 @@ svg.ti { width: 12px; height: 12px; stroke-width: 1.5; flex: none; }
 .qty-reset svg.frame path { stroke: var(--accent); }
 .qty-reset .undo { position: relative; }
 .scaled { font-weight: 600; color: var(--accent); }
-.sub-head { font: 700 22px/1.1 var(--hand); color: var(--accent); padding-top: 12px; }
+.sub-head { display: flex; align-items: center; gap: 10px; font: 700 26px/1.1 var(--hand); color: var(--accent); padding: 22px 0 6px; }
+.sub-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.sub-head:first-child, h2 + .sub-head, .block-title + .sub-head, .qty + .sub-head { padding-top: 8px; }
 
 .text { font-size: var(--fs); line-height: 1.6; }
 
