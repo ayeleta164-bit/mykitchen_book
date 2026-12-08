@@ -80,8 +80,9 @@ svg.ti { width: 12px; height: 12px; stroke-width: 1.5; flex: none; }
 .sub-name { font: 700 22px/1 var(--hand); color: var(--accent); margin: 12px 0 2px; }
 .none { color: var(--soft); font-size: 14px; padding: 2px 0 8px; }
 .row { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 0; text-decoration: none; color: var(--text); font-size: 16px; }
-.row .t { flex: 1; }
-.row .who { margin-inline-start: 8px; font-size: 13px; font-weight: 400; color: var(--accent); white-space: nowrap; }
+.row .t { flex: 1; display: flex; align-items: baseline; min-width: 0; }
+.row .nm { white-space: nowrap; }
+.row .who { margin-inline-start: 8px; font-size: 13px; font-weight: 400; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; unicode-bidi: plaintext; }
 
 .foot { display: block; width: 210px; height: 67px; margin: 36px auto 0; }
 

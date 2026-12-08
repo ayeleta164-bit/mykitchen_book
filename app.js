@@ -181,7 +181,7 @@
 
   function row(t) {
     var r = RECIPES[t], who = r.from || r.type;
-    return '<a class="row" href="' + link(t) + '"><span class="t">' + esc(t) +
+    return '<a class="row" href="' + link(t) + '"><span class="t"><span class="nm">' + esc(t) + '</span>' +
       (who ? '<span class="who">' + esc(who) + '</span>' : '') + '</span></a>';
   }
   function renderToc() {
