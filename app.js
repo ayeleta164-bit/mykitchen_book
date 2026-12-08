@@ -133,35 +133,20 @@
     it.nBody = norm([it.sec, it.sub, r.from || '', r.intro || '', r.story || ''].concat(r.ing || [], r.steps || [], r.tips || [], r.hag || []).join(' '));
   });
   // חגים שמופיעים בספר, לפי סדר ההופעה
-  var HAGIM = [];
-  FLAT.forEach(function (it) { (RECIPES[it.t].hag || []).forEach(function (h) { if (HAGIM.indexOf(h) < 0) HAGIM.push(h); }); });
 
   // ---------- מצב ----------
   var state = {
     q: load('session', 'q', ''),
-    f: load('session', 'f', ''),          // סינון: '' / סוג / חג
     open: load('session', 'open', {}),
     homeScroll: 0
   };
-  if (state.f && TYPES.indexOf(state.f) < 0 && HAGIM.indexOf(state.f) < 0) state.f = '';
   var FS_MIN = 15, FS_MAX = 23;
   function applyFs() { document.documentElement.style.setProperty('--fs', load('local', 'fs', 17) + 'px'); }
   applyFs();
 
-  function passes(t) {
-    if (!state.f) return true;
-    var r = RECIPES[t];
-    return r.type === state.f || (r.hag || []).indexOf(state.f) >= 0;
-  }
-
   // ---------- מסך הבית ----------
   function renderHome() {
     document.title = TITLE + ' — Ayelet Assael Recipes';
-    var chips = [''].concat(TYPES, HAGIM).map(function (c) {
-      var isHag = HAGIM.indexOf(c) >= 0;
-      return '<button class="chip' + (isHag ? ' hag' : '') + '" data-f="' + esc(c) + '" aria-pressed="' + (state.f === c) + '">' + pill(100, 36) +
-        '<span class="lbl">' + (TYPES.indexOf(c) >= 0 ? typeIcon(c) : '') + esc(c || 'הכל') + '</span></button>';
-    }).join('');
     app.innerHTML =
       '<div class="home">' +
         '<header class="cover">' +
@@ -174,7 +159,6 @@
           '<button id="clear" class="icon-btn" aria-label="ניקוי החיפוש"' + (state.q ? '' : ' hidden') + '>' + ICON.clear + '</button>' +
           WAVE +
         '</div>' +
-        (FLAT.length ? '<div class="chips" role="group" aria-label="סינון">' + chips + '</div>' : '') +
         '<section id="results" class="results"></section>' +
         '<nav id="toc" class="toc" aria-label="תוכן העניינים"></nav>' +
         '<span class="foot">' + ART.rail + '</span>' +
@@ -191,13 +175,6 @@
       document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
       state.open[name] = open; save('session', 'open', state.open);
     });
-    var chipBox = app.querySelector('.chips');
-    if (chipBox) chipBox.addEventListener('click', function (e) {
-      var c = e.target.closest('.chip'); if (!c) return;
-      state.f = c.getAttribute('data-f'); save('session', 'f', state.f);
-      chipBox.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === c); });
-      renderToc(); renderResults();
-    });
     var q = document.getElementById('q'), clear = document.getElementById('clear');
     q.addEventListener('input', function () { setQuery(q.value); });
     q.addEventListener('keydown', function (e) { if (e.key === 'Enter') q.blur(); });
@@ -207,9 +184,7 @@
   }
 
   function row(t) {
-    var r = RECIPES[t];
-    return '<a class="row" href="' + link(t) + '"><span class="t">' + esc(t) + '</span>' +
-      '<span class="tag">' + typeIcon(r.type) + esc(r.type || '') + '</span></a>';
+    return '<a class="row" href="' + link(t) + '"><span class="t">' + esc(t) + '</span></a>';
   }
   function renderToc() {
     var toc = document.getElementById('toc');
@@ -217,14 +192,13 @@
       toc.innerHTML = '<div class="toc-title">what\'s cooking?</div><p class="empty">עוד אין מתכונים בספר.<br>המתכון הראשון יופיע כאן.</p>';
       return;
     }
-    var html = '<div class="toc-title">what\'s cooking?</div>', any = false;
+    var html = '<div class="toc-title">what\'s cooking?</div>';
     SECS.forEach(function (s, si) {
-      var loose = s.loose.filter(passes);
-      var subs = s.subs.map(function (x) { return { name: x.name, items: x.items.filter(passes) }; }).filter(function (x) { return x.items.length; });
+      var loose = s.loose;
+      var subs = s.subs.filter(function (x) { return x.items.length; });
       var n = loose.length + subs.reduce(function (a, x) { return a + x.items.length; }, 0);
       if (!n) return;   // פרק בלי מתכונים לא מוצג
-      any = true;
-      var isOpen = !!state.open[s.name] || !!state.f;   // בסינון — הכל פתוח
+      var isOpen = !!state.open[s.name];
       // כותרות של תתי־קטגוריות רק כשיש יותר מאחת
       var showSubs = subs.length + (loose.length ? 1 : 0) > 1;
       var rows = loose.map(row).join('') + subs.map(function (x) {
@@ -238,7 +212,6 @@
         '</button>' +
         '<div class="sec-rows" id="sec-' + si + '"' + (isOpen ? '' : ' hidden') + '>' + rows + '</div></div>';
     });
-    if (!any) html += '<p class="empty">אין מתכונים בסינון הזה.</p>';
     toc.innerHTML = html;
   }
 
@@ -253,7 +226,7 @@
     var q = norm(state.q);
     if (!q) { box.innerHTML = ''; box.hidden = true; toc.hidden = false; return; }
     box.hidden = false; toc.hidden = true;
-    var hits = FLAT.filter(function (it) { return passes(it.t) && (it.nTitle.indexOf(q) >= 0 || it.nBody.indexOf(q) >= 0); });
+    var hits = FLAT.filter(function (it) { return it.nTitle.indexOf(q) >= 0 || it.nBody.indexOf(q) >= 0; });
     // קודם התאמות בשם המתכון
     hits.sort(function (a, b) {
       var ta = a.nTitle.indexOf(q) >= 0 ? 0 : 1, tb = b.nTitle.indexOf(q) >= 0 ? 0 : 1;
@@ -435,10 +408,8 @@
     h += '<header class="r-head"><div class="r-top"><span class="ic">' + (ART[sec && sec.icon] || ART.pot) + '</span>' +
       '<span class="crumb">' + esc(meta.sec) + (meta.sub ? ' · ' + esc(meta.sub) : '') + '</span></div>' +
       '<h1>' + esc(title) + '</h1>';
-    if (r.type || r.from) {
-      h += '<div class="src">' + (r.type ? '<span class="tag">' + typeIcon(r.type) + esc(r.type) + '</span>' : '') +
-        (r.type && r.from ? '<span class="dot">·</span>' : '') + (r.from ? '<span>' + esc(r.from) + '</span>' : '') + '</div>';
-    }
+    // שורה קטנה מתחת לשם: מאיפה המתכון, ואם לא כתוב — שלי / המצאתי
+    if (r.type || r.from) h += '<div class="src">' + typeIcon(r.type) + '<span>' + esc(r.from || r.type) + '</span></div>';
     if (r.hag && r.hag.length) h += '<div class="hags">' + r.hag.map(function (x) { return '<span class="hag-tag">' + esc(x) + '</span>'; }).join('') + '</div>';
     h += '</header>';
     if (r.intro) h += '<p class="intro">' + tx(r.intro) + '</p>';
