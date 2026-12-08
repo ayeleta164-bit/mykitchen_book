@@ -156,3 +156,13 @@ svg.ti { width: 12px; height: 12px; stroke-width: 1.5; flex: none; }
 
 /* ---------- היכרות ---------- */
 
+
+/* טיפים: פתקים בתחתית מסך הבית */
+.tips[hidden] { display: none; }
+.tips-t { direction: ltr; text-align: center; font: 400 28px/1 var(--logo); color: var(--accent); margin: 30px 0 4px; }
+.notes { display: flex; flex-direction: column; gap: 18px; padding: 16px 6px 24px; }
+.note { position: relative; background: var(--hl); padding: 16px; border-radius: 3px; box-shadow: 0 2px 6px rgba(160,110,95,.12); font-size: 15px; line-height: 1.5; color: var(--text); }
+.note:nth-child(2n) { transform: rotate(.8deg); }
+.note:nth-child(2n+1) { transform: rotate(-.8deg); }
+.note::before { content: ''; position: absolute; top: -8px; right: 22px; width: 48px; height: 15px; background: var(--fill); opacity: .8; transform: rotate(4deg); }
+.note b { display: block; font: 400 22px/1.1 var(--hand); color: var(--ink); margin-bottom: 6px; }

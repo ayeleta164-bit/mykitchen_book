@@ -159,6 +159,9 @@
         '<section id="results" class="results"></section>' +
         '<nav id="toc" class="toc" aria-label="תוכן העניינים"></nav>' +
         '<span class="foot">' + ART.rail + '</span>' +
+        ((window.TIPS || []).length ? '<section id="tips" class="tips"><div class="tips-t">tips</div><div class="notes">' +
+          window.TIPS.map(function (t) { return '<div class="note"><b>' + esc(t[0]) + '</b>' + esc(t[1]) + '</div>'; }).join('') +
+        '</div></section>' : '') +
       '</div>';
     renderToc();
 
@@ -223,6 +226,8 @@
   function renderResults() {
     var box = document.getElementById('results'), toc = document.getElementById('toc');
     var q = norm(state.q);
+    var tips = document.getElementById('tips');
+    if (tips) tips.hidden = !!q;
     if (!q) { box.innerHTML = ''; box.hidden = true; toc.hidden = false; return; }
     box.hidden = false; toc.hidden = true;
     var hits = FLAT.filter(function (it) { return it.nTitle.indexOf(q) >= 0 || it.nBody.indexOf(q) >= 0; });
