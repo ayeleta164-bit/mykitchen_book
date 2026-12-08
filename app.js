@@ -180,7 +180,9 @@
   }
 
   function row(t) {
-    return '<a class="row" href="' + link(t) + '"><span class="t">' + esc(t) + '</span></a>';
+    var r = RECIPES[t], who = r.from || r.type;
+    return '<a class="row" href="' + link(t) + '"><span class="t">' + esc(t) +
+      (who ? '<span class="who">' + esc(who) + '</span>' : '') + '</span></a>';
   }
   function renderToc() {
     var toc = document.getElementById('toc');
