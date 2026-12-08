@@ -78,7 +78,7 @@ svg.ti { width: 12px; height: 12px; stroke-width: 1.5; flex: none; }
 .none { color: var(--soft); font-size: 14px; padding: 2px 0 8px; }
 .row { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 0; text-decoration: none; color: var(--text); font-size: 16px; }
 .row .t { flex: 1; }
-.row .who { display: block; margin-top: 1px; font-size: 13px; font-weight: 300; line-height: 1.2; color: var(--soft); }
+.row .who { margin-inline-start: 8px; font-size: 13px; font-weight: 400; color: var(--accent); white-space: nowrap; }
 
 .foot { display: block; width: 210px; height: 67px; margin: 36px auto 0; }
 
