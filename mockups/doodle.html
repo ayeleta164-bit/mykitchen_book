@@ -10,6 +10,7 @@
 @font-face{font-family:Playpen;src:url(fonts/playpen-sans-hebrew-hebrew-400-normal.woff2);font-weight:400;unicode-range:U+0590-05FF}
 @font-face{font-family:Playpen;src:url(fonts/playpen-sans-hebrew-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-024F}
 @font-face{font-family:Playpen;src:url(fonts/playpen-sans-hebrew-hebrew-300-normal.woff2);font-weight:300;unicode-range:U+0590-05FF}
+@font-face{font-family:KtavYad;src:url(fonts/clm-KtavYadCLM-MediumItalic.woff2)}
 @font-face{font-family:Amatic;src:url(fonts/amatic-sc-hebrew-700-normal.woff2);font-weight:400 700;unicode-range:U+0590-05FF}
 @font-face{font-family:Assistant;src:url(fonts/assistant-hebrew-400-normal.woff2);font-weight:400;unicode-range:U+0590-05FF}
 @font-face{font-family:Assistant;src:url(fonts/assistant-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-024F}
@@ -60,6 +61,7 @@ html[data-f=assistant]{--hd:Assistant,sans-serif}
 [data-f=rubik] .tip b,[data-f=assistant] .tip b{font:600 15px/1 var(--hd)}
 [data-f=rubik] .sec-head .c,[data-f=assistant] .sec-head .c{font:400 13px/1 var(--bf)}
 [data-f=rubik] .step .sn,[data-f=assistant] .step .sn{font:500 17px/1.5 var(--bf)}
+html[data-t=ktav] h1{font:400 38px/1.25 KtavYad,serif;margin-top:10px}
 html,body{background:var(--paper)}
 body{min-height:100vh;color:#35312E;font:16px/1.6 var(--bf);-webkit-font-smoothing:antialiased;background-image:var(--noise)}
 [data-d="2"] body,[data-d="2"]{background-image:linear-gradient(#EBDDE2 1px,transparent 1px),linear-gradient(90deg,#EBDDE2 1px,transparent 1px),var(--noise);background-size:22px 22px,22px 22px,auto}
@@ -159,6 +161,7 @@ h2 svg{display:block;width:100%;height:8px;margin-top:2px}
 var P = new URLSearchParams(location.search), D = P.get('d') || '1', S = P.get('s') || 'home';
 document.documentElement.setAttribute('data-d', D);
 if (P.get('f')) document.documentElement.setAttribute('data-f', P.get('f'));
+if (P.get('t')) document.documentElement.setAttribute('data-t', P.get('t'));
 if (P.get('c')) document.documentElement.setAttribute('data-c', P.get('c'));
 
 /* ---------- איורים (מצוירים במיוחד, בסגנון קו) ---------- */
