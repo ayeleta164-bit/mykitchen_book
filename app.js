@@ -71,6 +71,11 @@
     cupcake: svg('0 0 100 100', '<path class="f" d="M26 60 Q24 46 38 44 Q42 30 54 32 Q68 30 68 44 Q82 46 78 60 Z"/>' +
       '<path d="M24 58 Q22 44 36 42 Q40 28 52 30 Q66 28 66 42 Q80 44 76 58 Z"/><path d="M28 58 L72 58 L64 88 L36 88 Z"/><path d="M42 60 L45 86 M50 60 L50 86 M58 60 L55 86" style="stroke-width:1.6"/>' +
       heart(51, 20, 1.2, 'h') + '<path transform="translate(51 20) scale(1.2)" d="' + HEART + '" style="stroke-width:1.4"/>'),
+    glass: svg('0 0 100 100', '<path class="f" d="M30 36 L74 36 L68 88 L36 88 Z" transform="translate(3 2)"/>' +
+      '<path d="M26 34 L74 34 L67 86 Q66 89 62 89 L38 89 Q34 89 33 86 Z"/><path d="M56 60 L70 8 L82 8"/>' +
+      '<path d="M37 52 L48 50 L50 61 L39 63 Z M50 66 L61 65 L61 76 L50 77 Z" style="stroke-width:1.6"/>' +
+      '<circle cx="76" cy="34" r="11"/><path d="M76 23 L76 45 M65 34 L87 34 M68 26 L84 42 M84 26 L68 42" style="stroke-width:1.2"/>' +
+      '<path d="M30 30 q-8 -14 4 -18 q6 10 -4 18 M32 22 L36 14" style="stroke-width:1.6"/>'),
     jar: svg('0 0 100 100', '<path class="f" d="M28 40 L74 40 L74 82 Q74 88 68 88 L32 88 Q28 88 28 82 Z"/>' +
       '<path d="M32 18 L68 18 L68 28 L32 28 Z"/><path d="M30 28 Q24 34 24 44 L24 80 Q24 88 32 88 L68 88 Q76 88 76 80 L76 44 Q76 34 70 28"/>' +
       '<path d="M34 52 L66 52 L66 70 L34 70 Z" style="stroke-width:1.8"/>' + heart(50, 61, 1, 'h')),
@@ -181,7 +186,7 @@
 
   function row(t) {
     var r = RECIPES[t], who = r.from || r.type;
-    return '<a class="row" href="' + link(t) + '"><span class="t"><span class="nm">' + esc(t) + '</span>' +
+    return '<a class="row" href="' + link(t) + '"><span class="t"><span class="nm">' + esc(r.name || t) + '</span>' +
       (who ? '<span class="who">' + esc(who) + '</span>' : '') + '</span></a>';
   }
   function renderToc() {
@@ -390,7 +395,7 @@
     var key = 'r:' + title;
     var marks = load('session', key, { chk: {}, cur: null });
     var sec = secOf(meta.sec);
-    document.title = title + ' — ' + TITLE;
+    document.title = (r.name || title) + ' — ' + TITLE;
 
     var h = '<div class="bar">' +
       '<a class="back" href="#/">' + ICON.back + 'חזרה</a>' +
@@ -398,7 +403,7 @@
     h += '<article class="recipe">';
     h += '<header class="r-head"><div class="r-top"><span class="ic">' + (ART[sec && sec.icon] || ART.pot) + '</span>' +
       '<span class="crumb">' + esc(meta.sec) + '</span></div>' +
-      '<h1>' + esc(title) + '</h1>';
+      '<h1>' + esc(r.name || title) + '</h1>';
     // שורה קטנה מתחת לשם: מאיפה המתכון, ואם לא כתוב — שלי
     if (r.type || r.from) h += '<div class="src">' + typeIcon(r.type) + '<span>' + esc(r.from || r.type) + '</span></div>';
     if (r.hag && r.hag.length) h += '<div class="hags">' + r.hag.map(function (x) { return '<span class="hag-tag">' + esc(x) + '</span>'; }).join('') + '</div>';
