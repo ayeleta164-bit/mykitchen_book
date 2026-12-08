@@ -51,7 +51,7 @@ svg.ti { width: 12px; height: 12px; stroke-width: 1.5; flex: none; }
 /* ---------- מסך הבית ---------- */
 .home { padding: 0 24px calc(40px + env(safe-area-inset-bottom)); }
 .cover { position: relative; text-align: center; padding: calc(34px + env(safe-area-inset-top)) 0 18px; }
-.cover .art { display: block; width: 150px; height: 136px; margin: 8px auto 0; }
+.cover .art { display: block; width: 160px; height: 198px; object-fit: contain; margin: 8px auto 0; }
 .logo { margin: 6px 0 0; font: 600 58px/1 var(--logo); color: var(--ink); direction: ltr; }
 .cover .sub { font: 400 22px/1 var(--logo); color: var(--soft); direction: ltr; margin-top: 8px; }
 

@@ -2,10 +2,10 @@
    כשמעדכנים קבצים — להעלות את מספר הגרסה כדי שכולם יקבלו את החדש. */
 // כמה ספרים באותה כתובת github.io חולקים את הזיכרון בטלפון — לכן לכל ספר שם משלו
 var APP = 'mykitchen';
-var VERSION = APP + '-v34';
+var VERSION = APP + '-v35';
 var FILES = [
   './', 'index.html', 'styles.css', 'app.js', 'data.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/cook-cover.webp',
   'fonts/amatic-sc-hebrew-700-normal.woff2', 'fonts/caveat-latin-400-normal.woff2', 'fonts/caveat-latin-600-normal.woff2',
   'fonts/assistant-hebrew-400-normal.woff2', 'fonts/assistant-hebrew-600-normal.woff2',
   'fonts/assistant-latin-400-normal.woff2', 'fonts/assistant-latin-600-normal.woff2'

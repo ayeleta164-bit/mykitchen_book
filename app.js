@@ -142,7 +142,7 @@
     app.innerHTML =
       '<div class="home">' +
         '<header class="cover">' +
-          '<span class="art">' + ART.cover + '</span>' +
+          '<img class="art" src="icons/cook-cover.webp" alt="">' +
           '<h1 class="logo">MyKitchen</h1>' +
           '<div class="sub">Ayelet Assael Recipes</div>' +
         '</header>' +
