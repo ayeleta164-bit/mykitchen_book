@@ -161,6 +161,9 @@
 
     var toc = document.getElementById('toc');
     toc.addEventListener('click', function (e) {
+      if (e.target.closest('#close-all')) {   // סגור הכל
+        state.open = {}; save('session', 'open', state.open); renderToc(); return;
+      }
       var b = e.target.closest('.sec-head'); if (!b) return;
       var name = b.getAttribute('data-sec');
       var open = b.getAttribute('aria-expanded') !== 'true';
@@ -168,6 +171,7 @@
       b.parentNode.classList.toggle('open', open);
       document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
       state.open[name] = open; save('session', 'open', state.open);
+      closeAllBtn();
     });
     var q = document.getElementById('q'), clear = document.getElementById('clear');
     q.addEventListener('input', function () { setQuery(q.value); });
@@ -185,7 +189,8 @@
   function renderToc() {
     var toc = document.getElementById('toc');
     // כל הפרקים מוצגים, גם כשעוד אין בהם מתכונים
-    var html = '<div class="toc-title">what\'s cooking?</div>';
+    var html = '<div class="toc-title">what\'s cooking?</div>' +
+      '<div class="close-all-row"><button id="close-all" class="close-all">סגור הכל</button></div>';
     SECS.forEach(function (s, si) {
       var n = s.items.length, isOpen = !!state.open[s.name];
       var rows = n ? s.items.map(row).join('') : '<div class="none">עוד אין מתכונים</div>';
@@ -198,6 +203,12 @@
         '<div class="sec-rows" id="sec-' + si + '"' + (isOpen ? '' : ' hidden') + '>' + rows + '</div></div>';
     });
     toc.innerHTML = html;
+    closeAllBtn();
+  }
+  // הכפתור "סגור הכל" מופיע רק כשיש פרק פתוח
+  function closeAllBtn() {
+    var any = Object.keys(state.open).some(function (k) { return state.open[k]; });
+    document.getElementById('close-all').hidden = !any;
   }
 
   function setQuery(v) {
