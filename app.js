@@ -5,7 +5,7 @@
   var BOOK = window.BOOK || [], LIST = window.RECIPES || [];
   var app = document.getElementById('app');
   var TITLE = 'MyKitchen';
-  var TYPES = ['שלי', 'המצאתי', 'אספתי'];
+  var TYPES = ['שלי', 'אספתי'];
 
   // ---------- עזרים ----------
   function esc(s) {
@@ -81,7 +81,6 @@
   // סמלים לסוג המתכון ולחגים
   var TYPE_ICON = {
     'שלי': heart(0, 0, 1, 'h'),
-    'המצאתי': '<path d="M0 -7 L1.8 -2 L7 -1.5 L3 2 L4.3 7 L0 4.3 L-4.3 7 L-3 2 L-7 -1.5 L-1.8 -2 Z"/>',
     'אספתי': '<path d="M-6 -4 L6 -4 L5 7 L-5 7 Z"/><path d="M-3 -4 Q-3 -8 0 -8 Q3 -8 3 -4"/>'
   };
   function typeIcon(t) { return TYPE_ICON[t] ? '<svg class="d ti" viewBox="-8 -9 16 17" aria-hidden="true">' + TYPE_ICON[t] + '</svg>' : ''; }
@@ -401,7 +400,7 @@
     h += '<header class="r-head"><div class="r-top"><span class="ic">' + (ART[sec && sec.icon] || ART.pot) + '</span>' +
       '<span class="crumb">' + esc(meta.sec) + '</span></div>' +
       '<h1>' + esc(title) + '</h1>';
-    // שורה קטנה מתחת לשם: מאיפה המתכון, ואם לא כתוב — שלי / המצאתי
+    // שורה קטנה מתחת לשם: מאיפה המתכון, ואם לא כתוב — שלי
     if (r.type || r.from) h += '<div class="src">' + typeIcon(r.type) + '<span>' + esc(r.from || r.type) + '</span></div>';
     if (r.hag && r.hag.length) h += '<div class="hags">' + r.hag.map(function (x) { return '<span class="hag-tag">' + esc(x) + '</span>'; }).join('') + '</div>';
     h += '</header>';
