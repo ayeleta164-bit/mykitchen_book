@@ -29,22 +29,19 @@
  * },
  */
 window.BOOK = [
-  { name: 'ארוחות בוקר', icon: 'pan' },
-  { name: 'מרקים', icon: 'soup' },
   { name: 'סלטים', icon: 'salad' },
-  { name: 'עיקריות', icon: 'pot' },
-  { name: 'פסטות, פשטידות ומאפים מלוחים', icon: 'pasta' },
   { name: 'תוספות', icon: 'sides' },
-  { name: 'לחמים ובצקים', icon: 'bread' },
-  { name: 'אפייה מתוקה', icon: 'bake' },
-  { name: 'קינוחים', icon: 'cupcake' },
-  { name: 'רטבים, ממרחים ושימורים', icon: 'jar' }
+  { name: 'עיקריות', icon: 'pot' },
+  { name: 'מרקים', icon: 'soup' },
+  { name: 'בצקים', icon: 'bread' },
+  { name: 'מתוקים', icon: 'cupcake' },
+  { name: 'צירים ורטבים', icon: 'jar' },
 ];
 
 window.RECIPES = [
 
   {
-    t: 'מופלטות', ch: 'לחמים ובצקים',
+    t: 'מופלטות', ch: 'בצקים',
     type: 'אספתי', from: 'נטלי מררי',
     ing: [
       '1 קג קמח',
@@ -92,7 +89,7 @@ window.RECIPES = [
   },
 
   {
-    t: 'עוגיות שקדים', ch: 'אפייה מתוקה',
+    t: 'עוגיות שקדים', ch: 'מתוקים',
     type: 'אספתי', from: 'נטלי מררי', hag: ['פסח'],
     ing: [
       '250 גרם קמח שקדים',
@@ -151,7 +148,7 @@ window.RECIPES = [
   },
 
   {
-    t: 'רוטב כללי לסשימי', ch: 'רטבים, ממרחים ושימורים',
+    t: 'רוטב כללי לסשימי', ch: 'צירים ורטבים',
     type: 'אספתי', from: 'Facebook Ohav Greenberg',
     ing: [
       'ירק',
