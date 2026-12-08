@@ -2,7 +2,7 @@
    כשמעדכנים קבצים — להעלות את מספר הגרסה כדי שכולם יקבלו את החדש. */
 // כמה ספרים באותה כתובת github.io חולקים את הזיכרון בטלפון — לכן לכל ספר שם משלו
 var APP = 'mykitchen';
-var VERSION = APP + '-v58';
+var VERSION = APP + '-v59';
 var FILES = [
   './', 'index.html', 'styles.css', 'app.js', 'data.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/cook-cover.webp',
