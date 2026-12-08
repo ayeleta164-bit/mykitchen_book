@@ -391,7 +391,6 @@
     var r = RECIPES[title];
     var key = 'r:' + title;
     var marks = load('session', key, { chk: {}, cur: null });
-    var prev = FLAT[meta.i - 1], next = FLAT[meta.i + 1];
     var sec = secOf(meta.sec);
     document.title = title + ' — ' + TITLE;
 
@@ -431,10 +430,7 @@
       if (rel.length) h += '<section class="block"><h2 class="small">קשור למתכון' + WAVE + '</h2><div class="rel">' +
         rel.map(function (t) { return '<a href="' + link(t) + '">' + pill(100, 36) + '<span>' + esc(t) + '</span></a>'; }).join('') + '</div></section>';
     }
-    h += '<nav class="pager" aria-label="דפדוף בספר">' +
-      (prev ? '<a href="' + link(prev.t) + '"><span class="dir">→ הקודם</span><span class="t">' + esc(prev.t) + '</span></a>' : '<span></span>') +
-      (next ? '<a class="next" href="' + link(next.t) + '"><span class="dir">הבא ←</span><span class="t">' + esc(next.t) + '</span></a>' : '') +
-    '</nav></article>';
+    h += '</article>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
 

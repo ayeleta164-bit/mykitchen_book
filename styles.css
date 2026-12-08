@@ -149,12 +149,6 @@ svg.ti { width: 12px; height: 12px; stroke-width: 1.5; flex: none; }
 .rel a { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; font-size: 15px; text-decoration: none; color: var(--ink); }
 .rel a span { position: relative; }
 
-.pager { display: flex; gap: 10px; margin-top: 30px; }
-.pager > * { flex: 1; }
-.pager a { min-height: 56px; border-radius: 14px; background: var(--hl); padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--text); }
-.pager a.next { align-items: flex-end; text-align: left; }
-.pager .dir { font-size: 12px; color: var(--soft); }
-.pager .t { font-size: 15px; font-weight: 600; }
 
 /* ---------- היכרות ---------- */
 
