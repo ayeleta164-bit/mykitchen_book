@@ -16,6 +16,12 @@
 @font-face{font-family:Assistant;src:url(fonts/assistant-hebrew-600-normal.woff2);font-weight:600;unicode-range:U+0590-05FF}
 @font-face{font-family:Assistant;src:url(fonts/assistant-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-024F}
 
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-300-normal.woff2);font-weight:300;unicode-range:U+0590-05FF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-300-normal.woff2);font-weight:300;unicode-range:U+0000-024F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-400-normal.woff2);font-weight:400;unicode-range:U+0590-05FF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-024F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-500-normal.woff2);font-weight:500;unicode-range:U+0590-05FF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-024F}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* כיוון 1: דיו וצבעי מים */
@@ -35,8 +41,27 @@
 [data-c=pinkpeach]{--paper:#FDF6F3;--soft:#A39189;--line:#F2E1DA;--accent:#D0877F;--fill:#F8D5CC;--heart:#E7978F;--hl:#FAE7E1}
 [data-c=blush]{--paper:#FBF5F4;--soft:#9E9193;--line:#EEDFDD;--accent:#B98088;--fill:#EED3D5;--heart:#DE9AA3;--hl:#F6E7E8}
 [data-c=mallow]{--paper:#FFF7F9;--soft:#A6939A;--line:#F7E0E7;--accent:#E0849F;--fill:#FBD0DD;--heart:#F08AA6;--hl:#FDE6EE}
+
+/* אפשרויות כתב (נבחרות עם ?f=) */
+:root{--bf:Assistant,sans-serif}
+html[data-f=mix]{--bf:Rubik,sans-serif}
+[data-f=mix] .row,[data-f=mix] .intro{font-weight:300}
+html[data-f=rubik]{--bf:Rubik,sans-serif;--hd:Rubik,sans-serif}
+html[data-f=assistant]{--hd:Assistant,sans-serif}
+[data-f=rubik] .row,[data-f=rubik] .intro{font-weight:300}
+[data-f=rubik] .sec-head .n,[data-f=assistant] .sec-head .n{font:500 18px/1.25 var(--hd)}
+[data-f=assistant] .sec-head .n,[data-f=assistant] h1,[data-f=assistant] h2{font-weight:600}
+[data-f=rubik] .sub-name,[data-f=assistant] .sub-name,[data-f=rubik] .crumb,[data-f=assistant] .crumb{font:500 14px/1 var(--hd);letter-spacing:.3px}
+[data-f=assistant] .sub-name,[data-f=assistant] .crumb{font-weight:600}
+[data-f=rubik] h1,[data-f=assistant] h1{font:500 28px/1.25 var(--hd)}
+[data-f=assistant] h1{font-size:30px;font-weight:600}
+[data-f=rubik] h2,[data-f=assistant] h2{font:500 21px/1 var(--hd)}
+[data-f=assistant] h2{font-size:22px;font-weight:600}
+[data-f=rubik] .tip b,[data-f=assistant] .tip b{font:600 15px/1 var(--hd)}
+[data-f=rubik] .sec-head .c,[data-f=assistant] .sec-head .c{font:400 13px/1 var(--bf)}
+[data-f=rubik] .step .sn,[data-f=assistant] .step .sn{font:500 17px/1.5 var(--bf)}
 html,body{background:var(--paper)}
-body{min-height:100vh;color:#35312E;font:16px/1.6 Assistant,sans-serif;-webkit-font-smoothing:antialiased;background-image:var(--noise)}
+body{min-height:100vh;color:#35312E;font:16px/1.6 var(--bf);-webkit-font-smoothing:antialiased;background-image:var(--noise)}
 [data-d="2"] body,[data-d="2"]{background-image:linear-gradient(#EBDDE2 1px,transparent 1px),linear-gradient(90deg,#EBDDE2 1px,transparent 1px),var(--noise);background-size:22px 22px,22px 22px,auto}
 .wrap{padding:0 24px 44px;position:relative;isolation:isolate}
 :root{--hd:Amatic,cursive;--cv:Caveat,Amatic,cursive}
@@ -45,7 +70,7 @@ svg.d .f{fill:var(--fill);stroke:none;opacity:.8}
 svg.d .h{fill:var(--heart);stroke:none}
 svg.d .y{fill:#F1C98E;stroke:none}
 [data-d="2"] svg.d .y{fill:none}
-.hand{font-family:Assistant,sans-serif}
+.hand{font-family:var(--bf)}
 
 /* שער */
 .cover{text-align:center;padding:34px 0 22px;position:relative}
@@ -59,7 +84,7 @@ svg.d .y{fill:#F1C98E;stroke:none}
 .search{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px;color:var(--soft);margin-top:18px;position:relative}
 .search svg.u{position:absolute;inset:auto 0 0 0;width:100%;height:8px}
 .chips{display:flex;gap:8px;margin:18px 0 28px;flex-wrap:wrap}
-.chip{position:relative;font:400 15px/1 Assistant,sans-serif;padding:9px 15px;color:var(--soft)}
+.chip{position:relative;font:400 15px/1 var(--bf);padding:9px 15px;color:var(--soft)}
 .chip svg{position:absolute;inset:0;width:100%;height:100%}
 .chip svg path{stroke:var(--line);stroke-width:1.6}
 .chip.on{color:var(--ink)}
@@ -81,15 +106,15 @@ svg.d .y{fill:#F1C98E;stroke:none}
 .sub-name{font:700 22px/1 var(--hd);color:var(--accent);margin:10px 0 2px}
 .row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:16px}
 .row .t{flex:1}
-.tag{font:400 12.5px/1 Assistant,sans-serif;color:var(--soft);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.tag{font:400 12.5px/1 var(--bf);color:var(--soft);display:flex;align-items:center;gap:4px;white-space:nowrap}
 .tag svg{width:12px;height:12px}
 .foot{margin:34px auto 0;width:220px;display:block}
 
 /* מתכון */
 .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0 4px;color:var(--soft)}
-.back{display:flex;align-items:center;gap:4px;font:400 15px Assistant,sans-serif}
+.back{display:flex;align-items:center;gap:4px;font:400 15px var(--bf)}
 .fs{display:flex;gap:6px}
-.fs span{position:relative;width:36px;height:36px;display:grid;place-items:center;color:#35312E;font:400 15px Assistant}
+.fs span{position:relative;width:36px;height:36px;display:grid;place-items:center;color:#35312E;font:400 15px var(--bf)}
 .fs span:last-child{font-size:21px}
 .fs svg{position:absolute;inset:0;width:100%;height:100%}
 .fs svg path{stroke:var(--line);stroke-width:1.6}
@@ -99,9 +124,9 @@ svg.d .y{fill:#F1C98E;stroke:none}
 h1{font:700 40px/1.1 var(--hd);color:#2F2B28;margin:6px 0 0}
 .src{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--soft);margin-top:12px}
 .src .tag{font-size:13px;color:var(--ink)}
-.intro{margin-top:14px;font:400 16px/1.7 Assistant,sans-serif;color:#5A534C}
+.intro{margin-top:14px;font:400 16px/1.7 var(--bf);color:#5A534C}
 .scale{display:flex;gap:4px;margin:22px 0 4px}
-.scale span{position:relative;padding:7px 15px;font:400 15px Assistant;color:var(--soft);direction:ltr}
+.scale span{position:relative;padding:7px 15px;font:400 15px var(--bf);color:var(--soft);direction:ltr}
 .scale span svg{position:absolute;inset:0;width:100%;height:100%}
 .scale span svg path{stroke:var(--line);stroke-width:1.6}
 .scale span.on{color:var(--ink)}
@@ -133,6 +158,7 @@ h2 svg{display:block;width:100%;height:8px;margin-top:2px}
 <script>
 var P = new URLSearchParams(location.search), D = P.get('d') || '1', S = P.get('s') || 'home';
 document.documentElement.setAttribute('data-d', D);
+if (P.get('f')) document.documentElement.setAttribute('data-f', P.get('f'));
 if (P.get('c')) document.documentElement.setAttribute('data-c', P.get('c'));
 
 /* ---------- איורים (מצוירים במיוחד, בסגנון קו) ---------- */
