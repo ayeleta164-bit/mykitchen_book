@@ -144,6 +144,9 @@ svg.ti { width: 12px; height: 12px; stroke-width: 1.5; flex: none; }
 .tip-in { position: relative; display: flex; flex-direction: column; gap: 4px; }
 .tip-in b { font: 700 24px/1 var(--hand); color: var(--accent); }
 .tale .text, .step .text, .tip .text { white-space: pre-line; }
+.ask .tip-in b { color: var(--soft); }
+.ask .text { color: var(--soft); font-size: 15px; }
+.ask .text + .text { margin-top: 6px; }
 
 .rel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .rel a { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; font-size: 15px; text-decoration: none; color: var(--ink); }

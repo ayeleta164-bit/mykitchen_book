@@ -424,6 +424,11 @@
       h += '<aside class="tip">' + BOX + '<div class="tip-in"><b>' + (r.tips.length > 1 ? 'טיפים' : 'טיפ') + '</b>' +
         r.tips.map(function (t) { return '<div class="text">' + tx(t) + '</div>'; }).join('') + '</div></aside>';
     }
+    // שאלות והערות של Claude לבעלת הספר, עד שהיא עונה (שדה q)
+    if (r.q && r.q.length) {
+      h += '<aside class="tip ask">' + BOX + '<div class="tip-in"><b>הערות של Claude</b>' +
+        r.q.map(function (t) { return '<div class="text">' + tx(t) + '</div>'; }).join('') + '</div></aside>';
+    }
     if (r.story) h += '<section class="tale">' + BOX + '<div class="tip-in"><b>הסיפור מאחורי המתכון</b><div class="text">' + tx(r.story) + '</div></div></section>';
     if (r.rel && r.rel.length) {
       var rel = r.rel.filter(function (t) { return BY_TITLE[t]; });
