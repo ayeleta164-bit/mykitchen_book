@@ -100,7 +100,6 @@
     clear: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     chev: '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9.5l6 5.5 6-6"/></svg>',
     back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
-    info: '<svg class="d" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 14 L16 23"/><path d="M16 9.5 L16 9.6" style="stroke-width:2.6"/></svg>'
   };
 
   // ---------- בניית הספר מהנתונים ----------
@@ -166,7 +165,6 @@
     app.innerHTML =
       '<div class="home">' +
         '<header class="cover">' +
-          '<button class="info-btn" aria-label="הסברים">' + ICON.info + '</button>' +
           '<span class="art">' + ART.cover + '</span>' +
           '<h1 class="logo">MyKitchen</h1>' +
           '<div class="sub">Ayelet Assael Recipes</div>' +
@@ -528,126 +526,6 @@
   }
   window.addEventListener('hashchange', route);
 
-  // ---------- היכרות: פעם ראשונה בלבד ----------
-  // חלון פתיחה ← סיור ליד הכפתורים ← חלון ״להוסיף למסך הבית״. כפתור i מפעיל הכל מחדש.
-  function standalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
-  function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent); }
-  var busy = false;
-
-  function sheet(sl, btn, done) {
-    busy = true;
-    var box = document.createElement('div');
-    box.className = 'intro-sheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'intro-t');
-    box.innerHTML = '<div class="intro-card"><span class="art">' + ART.cover + '</span><h2 id="intro-t">' + esc(sl.t) + '</h2><p>' + esc(sl.d) + '</p>' +
-      '<div class="intro-foot"><button class="intro-next">' + esc(btn) + '</button></div></div>';
-    document.body.appendChild(box); document.body.style.overflow = 'hidden';
-    box.querySelector('.intro-next').addEventListener('click', function () {
-      box.remove(); document.body.style.overflow = ''; busy = false; if (done) done();
-    });
-    box.querySelector('.intro-next').focus();
-  }
-  function homeScreenSheet() {
-    if (standalone()) return;
-    sheet({ t: 'להוסיף למסך הבית', d: isIOS()
-      ? 'כדי לפתוח את הספר כמו אפליקציה:\nלוחצים על כפתור השיתוף בתחתית ספארי ובוחרים ״הוספה למסך הבית״.'
-      : 'כדי לפתוח את הספר כמו אפליקציה:\nלוחצים על שלוש הנקודות בפינת הדפדפן ובוחרים ״הוספה למסך הבית״.' }, 'סיימנו');
-  }
-
-  function coach(steps, done) {
-    busy = true;
-    var i = 0, ring = document.createElement('div'), tip = document.createElement('div');
-    ring.className = 'coach-ring'; tip.className = 'coach-tip'; tip.setAttribute('role', 'dialog');
-    document.body.appendChild(ring); document.body.appendChild(tip);
-    function end() { ring.remove(); tip.remove(); busy = false; window.removeEventListener('resize', place); window.removeEventListener('scroll', place); if (done) done(); }
-    function place() {
-      var el = document.querySelector(steps[i].sel); if (!el) return;
-      var r = el.getBoundingClientRect(), pad = 6;
-      ring.style.cssText = 'top:' + (r.top - pad) + 'px;left:' + (r.left - pad) + 'px;width:' + (r.width + pad * 2) + 'px;height:' + (r.height + pad * 2) + 'px';
-      var below = r.bottom + 180 < window.innerHeight, above = r.top > 200, inside = !below && !above;
-      tip.classList.toggle('above', !below && !inside); tip.classList.toggle('inside', inside);
-      var w = Math.min(320, window.innerWidth - 32), left = Math.max(16, Math.min(window.innerWidth - w - 16, r.left + r.width / 2 - w / 2));
-      tip.style.width = w + 'px'; tip.style.left = left + 'px';
-      tip.style.top = below ? (r.bottom + 16) + 'px' : ''; tip.style.bottom = below ? '' : inside ? 'calc(20px + env(safe-area-inset-bottom))' : (window.innerHeight - r.top + 16) + 'px';
-      tip.style.setProperty('--ax', Math.max(20, Math.min(w - 20, r.left + r.width / 2 - left)) + 'px');
-    }
-    function show() {
-      var st = steps[i], el = document.querySelector(st.sel);
-      if (!el) { next(); return; }                       // מה שלא קיים כרגע — מדלגים
-      var last = i === steps.length - 1;
-      el.scrollIntoView({ block: st.block || 'center', behavior: 'smooth' });
-      tip.innerHTML = '<p>' + esc(st.t) + '</p><div class="coach-foot">' +
-        '<span class="coach-btns">' + (last ? '' : '<button class="coach-skip">דילוג</button>') +
-        '<button class="coach-next">' + (last ? 'הבנתי' : 'הבא') + '</button></span></div>';
-      settle(function () { place(); tip.classList.add('on'); });
-    }
-    // מחכים שהגלילה תיעצר, ורק אז מציגים — בלי קפיצות
-    function settle(cb) {
-      var last = -1, same = 0, t0 = Date.now();
-      (function tick() {
-        var y = window.scrollY;
-        same = y === last ? same + 1 : 0; last = y;
-        if (same >= 4 || Date.now() - t0 > 1200) cb(); else requestAnimationFrame(tick);
-      })();
-    }
-    function hide() {   // ההחשכה נשארת, רק החלון והמסגרת נעלמים בין שלב לשלב
-      tip.classList.remove('on');
-      ring.style.cssText = 'top:50%;left:50%;width:0;height:0';
-    }
-    function go() {
-      var st = steps[i];
-      hide();
-      if (st.go) { st.go(); setTimeout(show, 350); } else setTimeout(show, 150);
-    }
-    function next() { if (i === steps.length - 1) end(); else { i++; go(); } }
-    tip.addEventListener('click', function (e) {
-      if (e.target.closest('.coach-skip')) { if (location.hash.indexOf('#/r/') === 0) location.hash = '#/'; end(); }
-      else if (e.target.closest('.coach-next')) next();
-    });
-    window.addEventListener('resize', place); window.addEventListener('scroll', place, { passive: true });
-    go();
-  }
-
-  // הסיור: חיפוש ← סינון ← בחירת מתכון ← דף המתכון ← כפתור i
-  function tour() {
-    // מתכון לדוגמה: הראשון שיש לו מצרכים ושלבים
-    var demo = FLAT.filter(function (it) { var r = RECIPES[it.t]; return r.ing && r.ing.length && r.steps && r.steps.length; })[0];
-    var steps = [
-      { sel: '#q', t: 'מחפשים לפי שם המתכון או לפי מצרך — למשל ״שום״ או ״שוקולד״.' },
-      { sel: '.chips', t: 'כאן מסננים: מתכונים שלי, שהמצאתי או שאספתי. כשיש מתכונים לחגים — יופיע גם כפתור לכל חג.' }
-    ];
-    var opened = false;
-    if (demo) {
-      var si = SECS.map(function (s) { return s.name; }).indexOf(demo.sec);
-      var headSel = '.sec-head[aria-controls="sec-' + si + '"]';
-      steps.push(
-        { sel: '#sec-' + si + ' a[href="' + link(demo.t).replace(/"/g, '\\"') + '"]', go: function () {
-            if (state.f) { state.f = ''; save('session', 'f', ''); renderHome(); }
-            var h = document.querySelector(headSel);
-            if (h && h.getAttribute('aria-expanded') !== 'true') { h.click(); opened = true; }
-          }, t: 'בוחרים מתכון מתוכן העניינים ונכנסים לדף המתכון.' },
-        { sel: '.ing', go: function () { location.hash = link(demo.t); }, t: 'נגיעה במצרך מסמנת שהוא כבר הוכן.' },
-        { sel: '.qty', t: 'אפשר לחצות או להכפיל את הכמויות.' },
-        { sel: '.step', t: 'נגיעה בשלב מסמנת איפה עצרתם — נוח לחזור אליו אחרי הפסקה.' },
-        { sel: '.fs', t: 'אפשר להגדיל או להקטין את הכתב.' }
-      );
-    }
-    steps.push({ sel: '.info-btn', block: 'start', go: function () { if (location.hash.indexOf('#/r/') === 0) location.hash = '#/'; }, t: 'רוצים לראות את ההסברים שוב? כאן, בכל זמן.' });
-    coach(steps, function () {
-      if (location.hash.indexOf('#/r/') === 0) location.hash = '#/';
-      setTimeout(function () {
-        if (opened && demo) { state.open[demo.sec] = false; save('session', 'open', state.open); if (current === 'home') renderHome(); }   // תוכן העניינים חוזר להיות סגור
-        window.scrollTo(0, 0); save('local', 'tour', true); homeScreenSheet();
-      }, 300);
-    });
-  }
-  function startTour(force) {
-    if (busy || (!force && load('local', 'tour', false))) return;
-    sheet({ t: 'ברוכים הבאים', d: 'MyKitchen — המתכונים של איילת: מתכונים שלי, מתכונים שהמצאתי ומתכונים שאספתי.' }, 'הבא',
-      function () { if (current !== 'home') { location.hash = '#/'; setTimeout(tour, 450); } else tour(); });
-  }
-  function afterRoute() { setTimeout(function () { if (!busy && !state.q) startTour(false); }, 350); }
-  document.addEventListener('click', function (e) { if (e.target.closest('.info-btn')) startTour(true); });
-  afterRoute();
   route();
 
   // ---------- עבודה בלי אינטרנט ----------
