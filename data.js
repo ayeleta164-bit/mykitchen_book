@@ -592,7 +592,7 @@ window.RECIPES = [
 
   {
     t: 'עוגת שוקולד בטעם של ילדות', ch: 'מתוקים',
-    from: 'Facebook Nofar Zohar',
+    from: 'נופר זהר',
     intro: 'ל־3 תבניות אינגליש קייק.',
     ing: [
       '2 כוסות קמח',
