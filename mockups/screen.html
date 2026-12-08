@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyKitchen — הדמיה</title>
+<style>
+@font-face{font-family:Frank;src:url(fonts/frank-ruhl-libre-hebrew-400-normal.woff2);font-weight:400}
+@font-face{font-family:Frank;src:url(fonts/frank-ruhl-libre-hebrew-500-normal.woff2);font-weight:500}
+@font-face{font-family:Assistant;src:url(fonts/assistant-hebrew-300-normal.woff2),url(fonts/assistant-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Assistant;src:url(fonts/assistant-hebrew-400-normal.woff2);font-weight:400;unicode-range:U+0590-05FF}
+@font-face{font-family:Assistant;src:url(fonts/assistant-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-024F}
+@font-face{font-family:Assistant;src:url(fonts/assistant-hebrew-600-normal.woff2);font-weight:600;unicode-range:U+0590-05FF}
+@font-face{font-family:Assistant;src:url(fonts/assistant-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-024F}
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew-300-normal.woff2);font-weight:300;unicode-range:U+0590-05FF}
+@font-face{font-family:Heebo;src:url(fonts/heebo-latin-300-normal.woff2);font-weight:300;unicode-range:U+0000-024F}
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew-400-normal.woff2);font-weight:400;unicode-range:U+0590-05FF}
+@font-face{font-family:Heebo;src:url(fonts/heebo-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-024F}
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew-500-normal.woff2);font-weight:500;unicode-range:U+0590-05FF}
+@font-face{font-family:Heebo;src:url(fonts/heebo-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-024F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-300-normal.woff2);font-weight:300;unicode-range:U+0590-05FF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-300-normal.woff2);font-weight:300;unicode-range:U+0000-024F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-400-normal.woff2);font-weight:400;unicode-range:U+0590-05FF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-024F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-500-normal.woff2);font-weight:500;unicode-range:U+0590-05FF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-024F}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-400-normal.woff2);font-weight:400}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;font-size:16px;line-height:1.55}
+.wrap{padding:0 22px 40px}
+
+/* ===== A: פשתן ===== */
+[data-d=a]{--bg:#F7F3EC;--ink:#2F2B26;--soft:#8C8378;--line:#E3DBCD;--accent:#6F8062;--accent-bg:#E6EADF;--card:#F7F3EC;
+  --body:Assistant,sans-serif;--head:Frank,serif;--logo:Cormorant,serif}
+/* ===== B: לבן ===== */
+[data-d=b]{--bg:#FFFFFF;--ink:#1D1D1D;--soft:#8E8E8E;--line:#ECECEC;--accent:#C2643F;--accent-bg:#FBEDE7;--card:#fff;
+  --body:Heebo,sans-serif;--head:Heebo,sans-serif;--logo:Jost,sans-serif}
+/* ===== C: רך ===== */
+[data-d=c]{--bg:#F3F5F8;--ink:#2A3340;--soft:#7D8896;--line:#E6EAF0;--accent:#5F7FA3;--accent-bg:#E4ECF5;--card:#fff;
+  --body:Rubik,sans-serif;--head:Rubik,sans-serif;--logo:Rubik,sans-serif}
+
+/* ---------- שער ---------- */
+.cover{text-align:center;padding:64px 0 30px;position:relative}
+.cover .logo{font-family:var(--logo);direction:ltr;line-height:1}
+.cover .sub{direction:ltr;color:var(--soft);margin-top:10px}
+.info{position:absolute;top:18px;left:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);color:var(--soft);font:400 14px/28px var(--body);text-align:center}
+[data-d=a] .cover .logo{font-size:52px;font-weight:500;letter-spacing:.5px}
+[data-d=a] .cover .sub{font-family:Cormorant,serif;font-style:italic;font-size:20px;margin-top:8px}
+[data-d=a] .cover .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;color:var(--accent)}
+[data-d=a] .cover .orn i{display:block;width:44px;height:1px;background:var(--line)}
+[data-d=b] .cover{text-align:right;padding:70px 0 34px}
+[data-d=b] .cover .logo{font-size:44px;font-weight:300;letter-spacing:-.5px;text-align:right}
+[data-d=b] .cover .logo b{font-weight:400;color:var(--accent)}
+[data-d=b] .cover .sub{text-align:right;font-family:Jost,sans-serif;font-weight:300;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+[data-d=b] .info{right:auto;left:0}
+[data-d=c] .cover{padding:60px 0 26px}
+[data-d=c] .badge{width:62px;height:62px;border-radius:20px;background:var(--accent-bg);margin:0 auto 18px;display:grid;place-items:center;color:var(--accent)}
+[data-d=c] .cover .logo{font-size:36px;font-weight:500;letter-spacing:-.3px}
+[data-d=c] .cover .sub{font-size:15px;font-weight:300;margin-top:8px}
+
+/* ---------- חיפוש וסינון ---------- */
+.search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;color:var(--soft);font-size:16px}
+[data-d=a] .search{border-bottom:1px solid var(--ink);padding:0 2px;border-radius:0;opacity:.85}
+[data-d=b] .search{background:#F5F5F5;border-radius:4px}
+[data-d=c] .search{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(40,60,90,.06),0 6px 18px rgba(40,60,90,.05)}
+.chips{display:flex;gap:8px;margin:16px 0 30px;flex-wrap:wrap}
+.chip{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:transparent}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+[data-d=a] .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-d=b] .chip{border-radius:3px}
+[data-d=b] .chip.on{background:var(--ink)}
+[data-d=c] .chip{background:var(--card);border-color:transparent;box-shadow:0 1px 2px rgba(40,60,90,.06)}
+[data-d=c] .chip.on{background:var(--accent);color:#fff}
+
+/* ---------- תוכן עניינים ---------- */
+.toc-title{font-family:var(--head);font-size:13px;color:var(--soft);letter-spacing:1px;margin-bottom:6px}
+[data-d=a] .toc-title{text-align:center;font-size:15px;letter-spacing:2px}
+.sec{border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:center;gap:12px;padding:15px 0}
+.sec-head .n{font-family:var(--head);font-size:20px;flex:1}
+.sec-head .c{font-size:13px;color:var(--soft)}
+.sec-head svg{color:var(--soft);transition:none}
+.sec.open .sec-head svg{transform:rotate(180deg)}
+.num{display:none}
+[data-d=a] .sec-head .n{font-weight:500;font-size:21px}
+[data-d=b] .num{display:inline;font-family:Jost,sans-serif;font-weight:300;color:var(--accent);font-size:14px;width:22px}
+[data-d=b] .sec-head .n{font-size:18px;font-weight:400}
+[data-d=c] .sec{border:0;background:var(--card);border-radius:16px;margin-bottom:10px;padding:0 16px;box-shadow:0 1px 3px rgba(40,60,90,.05)}
+[data-d=c] .sec-head .n{font-size:17px;font-weight:500}
+.sub-sec{padding:2px 0 10px}
+.sub-name{font-size:12.5px;color:var(--accent);font-weight:600;letter-spacing:.5px;margin:10px 0 2px}
+[data-d=b] .sub-name{font-weight:500;padding-right:34px}
+[data-d=c] .sub-name{font-weight:500}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:16px}
+[data-d=b] .row{padding-right:34px}
+.row .t{flex:1}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:999px;color:var(--accent);background:var(--accent-bg);white-space:nowrap}
+[data-d=b] .tag{background:none;padding:0;color:var(--soft)}
+[data-d=b] .tag::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--dot,var(--accent));margin-left:5px;vertical-align:1px}
+
+/* ---------- דף מתכון ---------- */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0 6px;color:var(--soft)}
+.bar .back{display:flex;align-items:center;gap:4px;font-size:15px}
+.bar .fs{display:flex;gap:6px}
+.bar .fs span{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--ink)}
+.bar .fs span:last-child{font-size:18px}
+[data-d=b] .bar .fs span{border-radius:4px}
+[data-d=c] .bar .fs span{background:var(--card);border:0;box-shadow:0 1px 3px rgba(40,60,90,.07)}
+.crumb{font-size:13px;color:var(--accent);margin-top:22px;letter-spacing:.5px}
+h1.rt{font-family:var(--head);font-weight:500;font-size:32px;line-height:1.2;margin:6px 0 12px}
+[data-d=a] h1.rt{font-size:34px}
+[data-d=b] h1.rt{font-weight:400;font-size:30px;letter-spacing:-.3px}
+[data-d=c] h1.rt{font-size:28px}
+.src{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.intro{margin:16px 0 0;color:var(--ink);opacity:.85;font-size:16px}
+[data-d=a] .intro{font-family:Frank,serif;font-size:17px}
+.scale{display:flex;align-items:center;gap:0;margin:24px 0 8px;border:1px solid var(--line);border-radius:999px;width:max-content}
+.scale span{padding:6px 16px;font-size:14px;color:var(--soft);direction:ltr}
+.scale span.on{background:var(--ink);color:var(--bg);border-radius:999px}
+[data-d=a] .scale span.on{background:var(--accent);color:#fff}
+[data-d=b] .scale,[data-d=b] .scale span.on{border-radius:4px}
+[data-d=c] .scale{background:var(--card);border:0;box-shadow:0 1px 3px rgba(40,60,90,.06)}
+[data-d=c] .scale span.on{background:var(--accent);color:#fff}
+h2.h{font-family:var(--head);font-weight:500;font-size:21px;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+[data-d=a] h2.h::after{content:'';flex:1;height:1px;background:var(--line)}
+[data-d=b] h2.h{font-size:13px;font-weight:500;letter-spacing:2px;color:var(--accent)}
+[data-d=c] h2.h{font-size:18px}
+.box{}
+[data-d=c] .box{background:var(--card);border-radius:16px;padding:6px 16px;box-shadow:0 1px 3px rgba(40,60,90,.05)}
+.ing{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.ing:last-child{border-bottom:0}
+.ck{flex:none;width:20px;height:20px;border:1.5px solid var(--line);border-radius:50%;margin-top:2px;display:grid;place-items:center}
+[data-d=b] .ck{border-radius:3px}
+.ing.done{color:var(--soft)}
+.ing.done .t{text-decoration:line-through;text-decoration-color:var(--line)}
+.ing.done .ck{background:var(--accent);border-color:var(--accent);color:#fff}
+.ing .q{font-weight:600}
+[data-d=b] .ing .q,[data-d=c] .ing .q{font-weight:500}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--soft);margin-top:1px}
+[data-d=a] .step .sn{font-family:Frank,serif;font-size:16px;border:0;color:var(--accent)}
+[data-d=b] .step .sn{border:0;font-family:Jost,sans-serif;color:var(--accent);font-size:16px;width:20px}
+.step.cur{}
+[data-d=a] .step.cur{background:var(--accent-bg);margin:0 -12px;padding:12px;border-radius:6px;border-bottom-color:transparent}
+[data-d=b] .step.cur{border-right:2px solid var(--accent);padding-right:12px;margin-right:-14px}
+[data-d=c] .step.cur{background:var(--accent-bg);margin:0 -10px;padding:12px 10px;border-radius:12px}
+.step.cur .sn{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-d=b] .step.cur .sn{background:none;color:var(--accent)}
+.tip{margin-top:26px;padding:14px 16px;font-size:15px;border-radius:6px;background:var(--accent-bg)}
+.tip b{color:var(--accent);font-weight:600;margin-left:4px}
+[data-d=b] .tip{background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:14px 0}
+[data-d=c] .tip{border-radius:14px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var P = new URLSearchParams(location.search), D = P.get('d') || 'a', S = P.get('s') || 'home';
+document.body.setAttribute('data-d', D);
+var chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>';
+var search = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+var check = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>';
+var back = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg>';
+var pot = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 11h20"/><path d="M9 7c0-1 1-1 1-2M13 7c0-1 1-1 1-2"/></svg>';
+var leaf = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19L14 10"/></svg>';
+var dots = {'שלי':'#C2643F','המצאתי':'#5F8F6A','אספתי':'#6F86B0'};
+function tag(t){return '<span class="tag" style="--dot:'+dots[t]+'">'+t+'</span>'}
+
+if (S === 'home') {
+  var cover;
+  if (D === 'a') cover = '<header class="cover"><span class="info">i</span><div class="logo">MyKitchen</div><div class="sub">Ayelet Assael Recipes</div><div class="orn"><i></i>'+leaf+'<i></i></div></header>';
+  if (D === 'b') cover = '<header class="cover"><span class="info">i</span><div class="logo">My<b>Kitchen</b></div><div class="sub">Ayelet Assael Recipes</div></header>';
+  if (D === 'c') cover = '<header class="cover"><span class="info">i</span><div class="badge">'+pot+'</div><div class="logo">MyKitchen</div><div class="sub">Ayelet Assael Recipes</div></header>';
+  var secs = [
+    ['ארוחות בוקר', 6], ['מרקים', 5], ['סלטים', 8],
+    ['עיקריות', 12, [['עוף', [['עוף בסילאן ולימון','אספתי'],['שניצל אפוי בתנור','שלי']]], ['דגים', [['פילה סלמון בעשבי תיבול','המצאתי'],['חריימה','אספתי']]], ['צמחוני', [['שקשוקה ירוקה','המצאתי']]]]],
+    ['אפייה ומתוקים', 9]
+  ];
+  var h = cover + '<div class="search">'+search+'<span>חיפוש מתכון או מצרך</span></div>' +
+    '<div class="chips"><span class="chip on">הכל</span><span class="chip">שלי</span><span class="chip">המצאתי</span><span class="chip">אספתי</span></div>' +
+    '<div class="toc-title">תוכן העניינים</div>';
+  secs.forEach(function (s, i) {
+    var open = !!s[2];
+    h += '<div class="sec'+(open?' open':'')+'"><div class="sec-head"><span class="num">0'+(i+1)+'</span><span class="n">'+s[0]+'</span><span class="c">'+s[1]+'</span>'+chev+'</div>';
+    if (open) {
+      h += '<div class="sub-sec">';
+      s[2].forEach(function (sub) {
+        h += '<div class="sub-name">'+sub[0]+'</div>';
+        sub[1].forEach(function (r) { h += '<div class="row"><span class="t">'+r[0]+'</span>'+tag(r[1])+'</div>'; });
+      });
+      h += '</div>';
+    }
+    h += '</div>';
+  });
+  document.getElementById('app').innerHTML = h;
+} else {
+  var ings = [['1','עוף שלם חתוך ל־8',1],['3 כפות','סילאן',1],['1','לימון, מיץ וגרידה',0],['4','שיני שום כתושות',0],['2 כפות','שמן זית',0],['1 כפית','פפריקה מתוקה',0],['','מלח ופלפל',0]];
+  var steps = ['מערבבים בקערה סילאן, מיץ לימון, גרידה, שום, שמן זית ותבלינים.','משרים את העוף ברוטב לפחות שעה, או לילה במקרר.','מסדרים בתבנית עם העור למעלה ומכסים בנייר כסף.','אופים 45 דקות ב־180 מעלות, מסירים את הנייר ואופים עוד 20 דקות עד להשחמה.'];
+  var h = '<div class="bar"><span class="back">'+back+'חזרה</span><span class="fs"><span>א</span><span>א</span></span></div>' +
+    '<div class="crumb">עיקריות · עוף</div><h1 class="rt">עוף בסילאן ולימון</h1>' +
+    '<div class="src">'+tag('אספתי')+'<span>מיכל, חברה מהעבודה</span></div>' +
+    '<p class="intro">מתכון שמיכל הביאה לארוחת שישי משותפת, ומאז הוא אצלנו קבוע.</p>' +
+    '<div class="scale"><span>÷2</span><span class="on">×1</span><span>×2</span></div>' +
+    '<h2 class="h">מצרכים</h2><div class="box">' +
+    ings.map(function (x) { return '<div class="ing'+(x[2]?' done':'')+'"><span class="ck">'+(x[2]?check:'')+'</span><span class="t">'+(x[0]?'<span class="q">'+x[0]+'</span> ':'')+x[1]+'</span></div>'; }).join('') +
+    '</div><h2 class="h">אופן ההכנה</h2><div class="box">' +
+    steps.map(function (x, i) { return '<div class="step'+(i===1?' cur':'')+'"><span class="sn">'+(i+1)+'</span><span>'+x+'</span></div>'; }).join('') +
+    '</div><div class="tip"><b>טיפ</b>אפשר להחליף את הסילאן בדבש, ואת העוף בכרעיים בלבד.</div>';
+  document.getElementById('app').innerHTML = h;
+}
+</script>
+</body>
+</html>
