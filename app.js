@@ -103,10 +103,9 @@
   };
 
   // ---------- בניית הספר מהנתונים ----------
-  // כל מתכון יודע לאיזה פרק ותת־קטגוריה הוא שייך; הספר נבנה מזה
+  // כל מתכון יודע לאיזה פרק הוא שייך; הספר נבנה מזה. בתוך כל פרק: לפי א־ב
   var RECIPES = {}, SECS = [], FLAT = [];
-  var other = { name: 'שונות', icon: 'pot', subs: [] };
-  BOOK.forEach(function (b) { SECS.push({ name: b.name, icon: b.icon, subs: (b.subs || []).map(function (s) { return { name: s, items: [] }; }), loose: [] }); });
+  BOOK.forEach(function (b) { SECS.push({ name: b.name, icon: b.icon, items: [] }); });
   function secOf(name) { return SECS.filter(function (s) { return s.name === name; })[0]; }
   LIST.forEach(function (r) {
     if (!r || !r.t || RECIPES[r.t]) { if (r && r.t) console.warn('מתכון כפול:', r.t); return; }
@@ -114,23 +113,20 @@
     var s = secOf(r.ch);
     if (!s) {   // פרק שלא קיים — שלא ילך לאיבוד
       console.warn('פרק לא מוכר:', r.ch, r.t);
-      s = secOf(other.name) || (SECS.push({ name: other.name, icon: other.icon, subs: [], loose: [] }), SECS[SECS.length - 1]);
+      s = secOf('שונות') || (SECS.push({ name: 'שונות', icon: 'pot', items: [] }), SECS[SECS.length - 1]);
     }
-    var sub = r.sub && s.subs.filter(function (x) { return x.name === r.sub; })[0];
-    if (r.sub && !sub) { sub = { name: r.sub, items: [] }; s.subs.push(sub); }
-    (sub ? sub.items : s.loose).push(r.t);
+    s.items.push(r.t);
   });
-  // סדר הספר: לפי פרק, ובתוכו מתכונים בלי תת־קטגוריה ואז לפי סדר תתי־הקטגוריות
   SECS.forEach(function (s) {
-    s.loose.forEach(function (t) { FLAT.push({ t: t, sec: s.name, sub: '' }); });
-    s.subs.forEach(function (sub) { sub.items.forEach(function (t) { FLAT.push({ t: t, sec: s.name, sub: sub.name }); }); });
+    s.items.sort(function (a, b) { return a.localeCompare(b, 'he'); });
+    s.items.forEach(function (t) { FLAT.push({ t: t, sec: s.name }); });
   });
   var BY_TITLE = {};
   FLAT.forEach(function (it, i) {
     var r = RECIPES[it.t];
     it.i = i; BY_TITLE[it.t] = it;
     it.nTitle = norm(it.t);
-    it.nBody = norm([it.sec, it.sub, r.from || '', r.intro || '', r.story || ''].concat(r.ing || [], r.steps || [], r.tips || [], r.hag || []).join(' '));
+    it.nBody = norm([it.sec, r.from || '', r.intro || '', r.story || ''].concat(r.ing || [], r.steps || [], r.tips || [], r.hag || []).join(' '));
   });
   // חגים שמופיעים בספר, לפי סדר ההופעה
 
@@ -188,19 +184,12 @@
   }
   function renderToc() {
     var toc = document.getElementById('toc');
-    // כל הפרקים ותתי־הקטגוריות מוצגים, גם כשעוד אין בהם מתכונים
+    // כל הפרקים מוצגים, גם כשעוד אין בהם מתכונים
     var html = '<div class="toc-title">what\'s cooking?</div>';
     SECS.forEach(function (s, si) {
-      var loose = s.loose, subs = s.subs;
-      var n = loose.length + subs.reduce(function (a, x) { return a + x.items.length; }, 0);
-      var isOpen = !!state.open[s.name];
-      var none = '<div class="none">עוד אין מתכונים</div>';
-      var rows = loose.map(row).join('') + subs.map(function (x) {
-        return (subs.length + (loose.length ? 1 : 0) > 1 ? '<div class="sub-name">' + esc(x.name) + '</div>' : '') +
-          (x.items.length ? x.items.map(row).join('') : none);
-      }).join('');
-      if (!rows) rows = none;
-      html += '<div class="sec' + (isOpen ? ' open' : '') + (n ? '' : ' sec-empty') + '">' +
+      var n = s.items.length, isOpen = !!state.open[s.name];
+      var rows = n ? s.items.map(row).join('') : '<div class="none">עוד אין מתכונים</div>';
+      html += '<div class="sec' + (isOpen ? ' open' : '') + '">' +
         '<button class="sec-head" data-sec="' + esc(s.name) + '" aria-expanded="' + isOpen + '" aria-controls="sec-' + si + '">' +
           '<span class="ic">' + (ART[s.icon] || ART.pot) + '</span>' +
           '<span class="n">' + esc(s.name) + '</span>' +
@@ -231,7 +220,7 @@
     box.innerHTML =
       '<div class="results-label">' + (hits.length ? hits.length + ' תוצאות עבור ״' + esc(state.q.trim()) + '״' : 'לא נמצאו מתכונים עבור ״' + esc(state.q.trim()) + '״') + '</div>' +
       hits.map(function (it) {
-        var where = it.sec + (it.sub ? ' · ' + it.sub : '');
+        var where = it.sec;
         var why = it.nTitle.indexOf(q) >= 0 ? where : where + ' · מופיע במתכון';
         return '<a class="result" href="' + link(it.t) + '"><span class="t">' + esc(it.t) + '</span><span class="why">' + esc(why) + '</span></a>';
       }).join('');
@@ -402,7 +391,7 @@
     '</div>';
     h += '<article class="recipe">';
     h += '<header class="r-head"><div class="r-top"><span class="ic">' + (ART[sec && sec.icon] || ART.pot) + '</span>' +
-      '<span class="crumb">' + esc(meta.sec) + (meta.sub ? ' · ' + esc(meta.sub) : '') + '</span></div>' +
+      '<span class="crumb">' + esc(meta.sec) + '</span></div>' +
       '<h1>' + esc(title) + '</h1>';
     // שורה קטנה מתחת לשם: מאיפה המתכון, ואם לא כתוב — שלי / המצאתי
     if (r.type || r.from) h += '<div class="src">' + typeIcon(r.type) + '<span>' + esc(r.from || r.type) + '</span></div>';
