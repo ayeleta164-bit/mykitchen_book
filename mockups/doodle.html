@@ -22,6 +22,14 @@
 [data-d="1"]{--paper:#F5F1EA;--ink:#3B3734;--soft:#8D857C;--line:#E2DACE;--accent:#7E9C80;--fill:#AFC8AE;--heart:#E3A3A3;--hl:#E7EEE3}
 /* כיוון 2: טרקוטה על משבצות */
 [data-d="2"]{--paper:#FBF7F1;--ink:#A9502E;--soft:#9A8478;--line:#EBDDD3;--accent:#A9502E;--fill:transparent;--heart:#A9502E;--hl:#F6E6DC}
+
+/* פלטות צבע בהירות (נבחרות עם ?c=) */
+[data-c=sage]{--paper:#F5F1EA;--soft:#8D857C;--line:#E2DACE;--accent:#7E9C80;--fill:#AFC8AE;--heart:#E3A3A3;--hl:#E7EEE3}
+[data-c=pink]{--paper:#FBF1F1;--soft:#A08F91;--line:#EED8DB;--accent:#C9798A;--fill:#F4C7CE;--heart:#E08C9A;--hl:#F8E1E5}
+[data-c=sky]{--paper:#F1F5F8;--soft:#8A97A3;--line:#DCE5EC;--accent:#6E93B0;--fill:#C5DAEA;--heart:#E8A3A8;--hl:#E1ECF4}
+[data-c=lav]{--paper:#F5F2F8;--soft:#968EA3;--line:#E3DCEB;--accent:#8C7BB0;--fill:#D9CFEA;--heart:#E5A2B0;--hl:#EAE4F3}
+[data-c=peach]{--paper:#FBF4EE;--soft:#A08E80;--line:#EEDFD2;--accent:#CC855A;--fill:#F7D3B9;--heart:#E49A93;--hl:#F8E6D8}
+[data-c=butter]{--paper:#FBF8EC;--soft:#9A927A;--line:#ECE5CC;--accent:#A88F3A;--fill:#F2E2A2;--heart:#E79C95;--hl:#F5EED2}
 html,body{background:var(--paper)}
 body{min-height:100vh;color:#35312E;font:16px/1.6 Assistant,sans-serif;-webkit-font-smoothing:antialiased;background-image:var(--noise)}
 [data-d="2"] body,[data-d="2"]{background-image:linear-gradient(#EBDDE2 1px,transparent 1px),linear-gradient(90deg,#EBDDE2 1px,transparent 1px),var(--noise);background-size:22px 22px,22px 22px,auto}
@@ -120,6 +128,7 @@ h2 svg{display:block;width:100%;height:8px;margin-top:2px}
 <script>
 var P = new URLSearchParams(location.search), D = P.get('d') || '1', S = P.get('s') || 'home';
 document.documentElement.setAttribute('data-d', D);
+if (P.get('c')) document.documentElement.setAttribute('data-c', P.get('c'));
 
 /* ---------- איורים (מצוירים במיוחד, בסגנון קו) ---------- */
 var HEART = 'M0 4 C-7 -2 -4 -9 0 -5 C4 -9 7 -2 0 4 Z';
