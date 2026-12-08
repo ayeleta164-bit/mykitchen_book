@@ -5,7 +5,7 @@
   var BOOK = window.BOOK || [], LIST = window.RECIPES || [];
   var app = document.getElementById('app');
   var TITLE = 'MyKitchen';
-  var TYPES = ['שלי', 'אספתי'];
+  var TYPES = ['שלי'];
 
   // ---------- עזרים ----------
   function esc(s) {
@@ -80,8 +80,7 @@
   };
   // סמלים לסוג המתכון ולחגים
   var TYPE_ICON = {
-    'שלי': heart(0, 0, 1, 'h'),
-    'אספתי': '<path d="M-6 -4 L6 -4 L5 7 L-5 7 Z"/><path d="M-3 -4 Q-3 -8 0 -8 Q3 -8 3 -4"/>'
+    'שלי': heart(0, 0, 1, 'h')
   };
   function typeIcon(t) { return TYPE_ICON[t] ? '<svg class="d ti" viewBox="-8 -9 16 17" aria-hidden="true">' + TYPE_ICON[t] + '</svg>' : ''; }
   // מסגרות "מצוירות" לכפתורים
