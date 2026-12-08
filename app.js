@@ -136,9 +136,7 @@
     open: load('session', 'open', {}),
     homeScroll: 0
   };
-  var FS_MIN = 15, FS_MAX = 23;
-  function applyFs() { document.documentElement.style.setProperty('--fs', load('local', 'fs', 17) + 'px'); }
-  applyFs();
+  try { localStorage.removeItem('mykitchen:fs'); } catch (e) {}   // היה פעם כפתור גודל כתב
 
   // ---------- מסך הבית ----------
   function renderHome() {
@@ -362,13 +360,13 @@
     return c.txt + fw + inner(c.rest.slice(fw.length), k);
   }
   var KS = [0.25, 0.5, 1, 2, 4];
-  var KNAME = { 0.25: '×¼', 0.5: '×½', 1: '×1', 2: '×2', 4: '×4' };
+  // ÷2 ו־×2. הכפתור של הכיוון שבחרנו נשאר צבוע; כשהכמות לא מקורית מופיע כפתור חזרה (בלי מלל)
+  var UNDO = '<svg class="undo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M5 4v4.5h4.5"/></svg>';
   function qtyBar(k) {
     var i = KS.indexOf(k);
-    return '<button class="qty-btn" data-d="-1" aria-label="חצי מהכמות"' + (i === 0 ? ' disabled' : '') + '>' + pill(60, 36) + '<span dir="ltr">÷2</span></button>' +
-      '<span class="qty-now" aria-live="polite">' + pill(60, 36) + '<span dir="ltr">' + KNAME[k] + '</span></span>' +
-      '<button class="qty-btn" data-d="1" aria-label="כפול מהכמות"' + (i === KS.length - 1 ? ' disabled' : '') + '>' + pill(60, 36) + '<span dir="ltr">×2</span></button>' +
-      '<p class="qty-note"' + (k === 1 ? ' hidden' : '') + '>הכמויות בהוראות ההכנה לא משתנות. <button class="qty-reset">חזרה לכמות רגילה</button></p>';
+    return '<button class="qty-btn' + (k < 1 ? ' on' : '') + '" data-d="-1" aria-label="חצי מהכמות" aria-pressed="' + (k < 1) + '"' + (i === 0 ? ' disabled' : '') + '>' + pill(60, 36) + '<span dir="ltr">÷2</span></button>' +
+      '<button class="qty-btn' + (k > 1 ? ' on' : '') + '" data-d="1" aria-label="כפול מהכמות" aria-pressed="' + (k > 1) + '"' + (i === KS.length - 1 ? ' disabled' : '') + '>' + pill(60, 36) + '<span dir="ltr">×2</span></button>' +
+      (k === 1 ? '' : '<button class="qty-reset" aria-label="חזרה לכמות המקורית">' + CIRCLE + UNDO + '</button>');
   }
   function ingLabel(s, k) {
     var r = k === 1 ? null : scaleLine(s, k);
@@ -388,8 +386,6 @@
 
     var h = '<div class="bar">' +
       '<a class="back" href="#/">' + ICON.back + 'חזרה</a>' +
-      '<div class="fs"><button class="fs-btn" id="fs-down" aria-label="הקטנת הכתב">' + CIRCLE + '<span>א</span></button>' +
-      '<button class="fs-btn big" id="fs-up" aria-label="הגדלת הכתב">' + CIRCLE + '<span>א</span></button></div>' +
     '</div>';
     h += '<article class="recipe">';
     h += '<header class="r-head"><div class="r-top"><span class="ic">' + (ART[sec && sec.icon] || ART.pot) + '</span>' +
@@ -431,12 +427,6 @@
     app.innerHTML = h;
     window.scrollTo(0, 0);
 
-    var up = document.getElementById('fs-up'), down = document.getElementById('fs-down');
-    function fsButtons() { var f = load('local', 'fs', 17); down.disabled = f <= FS_MIN; up.disabled = f >= FS_MAX; }
-    function fsStep(d) { var f = Math.min(FS_MAX, Math.max(FS_MIN, load('local', 'fs', 17) + d)); save('local', 'fs', f); applyFs(); fsButtons(); }
-    up.addEventListener('click', function () { fsStep(2); });
-    down.addEventListener('click', function () { fsStep(-2); });
-    fsButtons();
     app.querySelector('.recipe').addEventListener('click', function (e) {
       var qb = e.target.closest('.qty-btn, .qty-reset');
       if (qb) {
