@@ -149,7 +149,7 @@
           '<div class="sub">Ayelet Assael Recipes</div>' +
         '</header>' +
         '<div class="search" role="search">' + ICON.search +
-          '<input id="q" type="search" placeholder="חיפוש מתכון או מצרך" aria-label="חיפוש מתכון או מצרך" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '">' +
+          '<input id="q" type="search" placeholder="חיפוש מתכון" aria-label="חיפוש מתכון או מצרך" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '">' +
           '<button id="clear" class="icon-btn" aria-label="ניקוי החיפוש"' + (state.q ? '' : ' hidden') + '>' + ICON.clear + '</button>' +
           WAVE +
         '</div>' +
