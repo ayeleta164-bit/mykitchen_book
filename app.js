@@ -188,27 +188,23 @@
   }
   function renderToc() {
     var toc = document.getElementById('toc');
-    if (!FLAT.length) {
-      toc.innerHTML = '<div class="toc-title">what\'s cooking?</div><p class="empty">עוד אין מתכונים בספר.<br>המתכון הראשון יופיע כאן.</p>';
-      return;
-    }
+    // כל הפרקים ותתי־הקטגוריות מוצגים, גם כשעוד אין בהם מתכונים
     var html = '<div class="toc-title">what\'s cooking?</div>';
     SECS.forEach(function (s, si) {
-      var loose = s.loose;
-      var subs = s.subs.filter(function (x) { return x.items.length; });
+      var loose = s.loose, subs = s.subs;
       var n = loose.length + subs.reduce(function (a, x) { return a + x.items.length; }, 0);
-      if (!n) return;   // פרק בלי מתכונים לא מוצג
       var isOpen = !!state.open[s.name];
-      // כותרות של תתי־קטגוריות רק כשיש יותר מאחת
-      var showSubs = subs.length + (loose.length ? 1 : 0) > 1;
+      var none = '<div class="none">עוד אין מתכונים</div>';
       var rows = loose.map(row).join('') + subs.map(function (x) {
-        return (showSubs ? '<div class="sub-name">' + esc(x.name) + '</div>' : '') + x.items.map(row).join('');
+        return (subs.length + (loose.length ? 1 : 0) > 1 ? '<div class="sub-name">' + esc(x.name) + '</div>' : '') +
+          (x.items.length ? x.items.map(row).join('') : none);
       }).join('');
-      html += '<div class="sec' + (isOpen ? ' open' : '') + '">' +
+      if (!rows) rows = none;
+      html += '<div class="sec' + (isOpen ? ' open' : '') + (n ? '' : ' sec-empty') + '">' +
         '<button class="sec-head" data-sec="' + esc(s.name) + '" aria-expanded="' + isOpen + '" aria-controls="sec-' + si + '">' +
           '<span class="ic">' + (ART[s.icon] || ART.pot) + '</span>' +
           '<span class="n">' + esc(s.name) + '</span>' +
-          '<span class="c">' + n + '</span>' + ICON.chev +
+          '<span class="c">' + (n || '') + '</span>' + ICON.chev +
         '</button>' +
         '<div class="sec-rows" id="sec-' + si + '"' + (isOpen ? '' : ' hidden') + '>' + rows + '</div></div>';
     });

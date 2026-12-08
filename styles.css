@@ -75,6 +75,7 @@ svg.ti { width: 12px; height: 12px; stroke-width: 1.5; flex: none; }
 .sec-head[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .sec-rows { padding: 0 56px 14px 0; }
 .sub-name { font: 700 22px/1 var(--hand); color: var(--accent); margin: 12px 0 2px; }
+.none { color: var(--soft); font-size: 14px; padding: 2px 0 8px; }
 .row { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 0; text-decoration: none; color: var(--text); font-size: 16px; }
 .row .t { flex: 1; }
 
