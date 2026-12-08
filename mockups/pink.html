@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyKitchen — הדמיה ורודה</title>
+<style>
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-300-normal.woff2);font-weight:300;unicode-range:U+0590-05FF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-300-normal.woff2);font-weight:300;unicode-range:U+0000-024F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-400-normal.woff2);font-weight:400;unicode-range:U+0590-05FF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-024F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-500-normal.woff2);font-weight:500;unicode-range:U+0590-05FF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-024F}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FCF1F2;--card:#FFFFFF;--ink:#463B3C;--text:#3F3637;--soft:#A08F91;--line:#F1DCDF;--rose:#D9808E;--rose-d:#C2677A;--fill:#F7CDD3;--heart:#E48A98;--hl:#F9DFE3}
+html,body{background:var(--bg)}
+body{min-height:100vh;color:var(--text);font:400 16px/1.6 Rubik,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{padding:0 22px 44px;position:relative;isolation:isolate}
+svg.d{fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:url(#wob);overflow:visible}
+svg.d .f{fill:var(--fill);stroke:none}
+svg.d .h{fill:var(--heart);stroke:none}
+svg.d .y{fill:#F6D39A;stroke:none}
+
+.cover{text-align:center;padding:30px 0 22px;position:relative}
+.info{position:absolute;top:18px;left:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);color:var(--soft);font:400 14px/30px Rubik;text-align:center;background:var(--card)}
+.art{width:150px;height:136px;margin:10px auto 0;display:block}
+.logo{color:var(--ink);direction:ltr;margin-top:8px;line-height:1}
+[data-d=a] .logo{font:600 56px/1 Caveat,cursive}
+[data-d=b] .logo{font:500 38px/1 Rubik,sans-serif;letter-spacing:-.5px}
+.sub{color:var(--rose);direction:ltr;margin-top:10px}
+[data-d=a] .sub{font:400 22px/1 Caveat,cursive}
+[data-d=b] .sub{font:300 14px/1 Rubik;letter-spacing:2.5px;text-transform:uppercase}
+
+.search{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;color:var(--soft);margin-top:20px;background:var(--card);border-radius:24px;box-shadow:0 1px 2px rgba(180,110,120,.08),0 6px 18px rgba(180,110,120,.07)}
+.chips{display:flex;gap:8px;margin:16px 0 26px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;font-size:14.5px;padding:7px 14px;border-radius:999px;color:var(--soft);background:var(--card);border:1px solid var(--line)}
+.chip svg{width:14px;height:14px}
+.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.chip.on svg.d{stroke:#fff}.chip.on svg.d .h{fill:#fff}
+
+.toc-title{font-size:13px;color:var(--soft);letter-spacing:1px;margin:0 4px 8px}
+.sec-head{display:flex;align-items:center;gap:14px;padding:12px 0}
+.sec-head .ic{flex:none;width:44px;height:44px}
+.sec-head .n{font:500 18px/1.2 Rubik;flex:1;color:var(--text)}
+.sec-head .c{font-size:13px;color:var(--soft)}
+.chev{width:16px;height:16px;color:var(--soft)}
+.sec.open .chev{transform:rotate(180deg)}
+[data-d=a] .sec{border-bottom:1px solid var(--line)}
+[data-d=b] .sec{background:var(--card);border-radius:20px;padding:2px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(180,110,120,.06),0 4px 14px rgba(180,110,120,.05)}
+.sub-sec{padding:0 58px 12px 0}
+.sub-name{font-size:13px;font-weight:500;color:var(--rose-d);margin:10px 0 2px;letter-spacing:.3px}
+.row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:16px;font-weight:300;color:var(--text)}
+.row .t{flex:1}
+.tag{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--soft);white-space:nowrap}
+.tag svg{width:13px;height:13px}
+.foot{margin:34px auto 0;width:210px;display:block;opacity:.9}
+
+.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0 4px;color:var(--soft)}
+.back{display:flex;align-items:center;gap:4px;font-size:15px}
+.fs{display:flex;gap:6px}
+.fs span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--text);background:var(--card);border:1px solid var(--line);font-size:14px}
+.fs span:last-child{font-size:19px}
+.hero{text-align:center;margin-top:10px}
+.hero .ic{width:84px;height:84px;display:block;margin:0 auto 6px}
+.crumb{font-size:13.5px;color:var(--rose-d);letter-spacing:.3px}
+h1{font:500 28px/1.25 Rubik;color:var(--ink);margin:6px 0 0}
+.src{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--soft);margin-top:10px}
+.src .tag{font-size:13.5px;color:var(--rose-d)}
+.intro{margin-top:14px;font-weight:300;color:#6A5D5F;text-align:center}
+.scale{display:flex;margin:20px auto 4px;width:max-content;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.scale span{padding:5px 16px;font-size:14.5px;color:var(--soft);direction:ltr;border-radius:999px}
+.scale span.on{background:var(--rose);color:#fff}
+h2{display:flex;align-items:center;gap:8px;font:500 20px/1 Rubik;color:var(--ink);margin:28px 0 10px}
+h2 svg{width:20px;height:20px}
+.box{}
+[data-d=b] .box{position:relative;z-index:0;background:var(--card);border-radius:20px;padding:4px 16px;box-shadow:0 1px 2px rgba(180,110,120,.06),0 4px 14px rgba(180,110,120,.05)}
+.ing{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.ing:last-child{border-bottom:0}
+.ck{flex:none;width:21px;height:21px;border-radius:50%;border:1.5px solid #E6C6CB;margin-top:2px;display:grid;place-items:center;background:var(--card)}
+.ing.done{color:var(--soft)}
+.ing.done .t{text-decoration:line-through;text-decoration-color:#D9BCC1}
+.ing.done .ck{background:var(--rose);border-color:var(--rose);color:#fff}
+.ing .q{font-weight:500}
+.step{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);position:relative}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hl);color:var(--rose-d);display:grid;place-items:center;font-size:13.5px;font-weight:500;margin-top:1px}
+.step.cur::before{content:'';position:absolute;inset:3px -10px;background:var(--hl);border-radius:14px;z-index:-1}
+.step.cur{border-bottom-color:transparent}
+.step.cur .sn{background:var(--rose);color:#fff}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:24px;padding:14px 16px;border-radius:18px;background:var(--card);font-size:15px;border:1px solid var(--line)}
+.tip svg{flex:none;width:30px;height:30px}
+.tip b{color:var(--rose-d);font-weight:500;margin-left:4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></svg>
+<div class="wrap" id="app"></div>
+<script>
+var P = new URLSearchParams(location.search), D = P.get('d') || 'a', S = P.get('s') || 'home';
+document.documentElement.setAttribute('data-d', D);
+var HEART = 'M0 4 C-7 -2 -4 -9 0 -5 C4 -9 7 -2 0 4 Z';
+function heart(x, y, s, cls) { return '<path class="' + (cls || '') + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="' + HEART + '"/>'; }
+var ART = {
+  pot: '<svg class="d" viewBox="0 0 120 110">' +
+    '<path class="f" d="M25 54 L25 90 Q26 99 35 99 L88 99 Q97 98 97 89 L97 54 Z" transform="translate(3 2)"/>' +
+    '<path d="M22 52 L22 88 Q22 98 32 98 L88 98 Q98 98 98 88 L98 52"/><path d="M17 52 L103 52"/>' +
+    '<path d="M22 60 Q10 59 10 65 Q11 71 22 70"/><path d="M98 60 Q110 59 110 65 Q109 71 98 70"/>' +
+    '<g transform="rotate(-12 60 44)"><path d="M22 45 Q60 18 98 45 Z"/><path d="M55 31 Q55 24 60 24 Q65 24 65 31"/></g>' +
+    '<path d="M38 20 q-7 -5 -1 -10 q6 -5 -1 -10"/><path d="M50 15 q-6 -5 0 -9 q5 -4 -1 -8"/>' +
+    heart(60, 76, 1.9, 'h') + '<path transform="translate(60 76) scale(1.9)" d="' + HEART + '" style="stroke-width:1.1"/>' +
+    '</svg>',
+  pan: '<svg class="d" viewBox="0 0 100 100"><circle cx="42" cy="58" r="28"/><path d="M64 40 L92 18" style="stroke-width:5"/>' +
+    '<path d="M28 56 q-2 -13 12 -14 q14 -2 16 9 q3 14 -11 16 q-16 3 -17 -11 z" style="stroke-width:1.8"/><circle class="y" cx="42" cy="55" r="6"/><circle cx="42" cy="55" r="6" style="stroke-width:1.6"/></svg>',
+  soup: '<svg class="d" viewBox="0 0 100 100"><path class="f" d="M22 56 L84 56 Q80 86 52 87 Q24 86 22 56 Z"/><path d="M16 52 L84 52 Q82 84 50 86 Q18 84 16 52 Z"/><path d="M40 86 L38 92 L62 92 L60 86"/>' +
+    '<path d="M36 42 q-6 -6 0 -11 q6 -5 0 -11"/><path d="M50 40 q-6 -6 0 -11 q6 -5 0 -11"/><path d="M76 54 L90 22"/><ellipse cx="91" cy="18" rx="4" ry="6" transform="rotate(24 91 18)"/></svg>',
+  salad: '<svg class="d" viewBox="0 0 100 100"><path class="f" d="M22 60 L84 60 Q80 88 52 89 Q24 88 22 60 Z"/><path d="M16 56 L84 56 Q82 86 50 88 Q18 86 16 56 Z"/>' +
+    '<path d="M24 56 q2 -20 18 -18 q-2 16 -18 18"/><path d="M42 56 q4 -26 20 -24 q-4 20 -20 24"/><path d="M33 52 L39 42"/><path d="M50 52 L58 36"/><circle cx="70" cy="46" r="8"/><path d="M68 38 l2 -3 l2 3"/></svg>',
+  mains: '<svg class="d" viewBox="0 0 100 100"><path class="f" d="M24 48 L24 82 Q25 88 32 88 L74 88 Q81 87 81 80 L81 48 Z" transform="translate(2 1)"/>' +
+    '<path d="M20 46 L20 80 Q20 87 28 87 L72 87 Q80 87 80 80 L80 46"/><path d="M14 46 L86 46"/><path d="M20 54 Q9 54 9 59 Q10 63 20 63"/><path d="M80 54 Q91 54 91 59 Q90 63 80 63"/>' +
+    '<path d="M18 40 Q50 18 82 40 Z"/><path d="M46 28 Q46 22 50 22 Q54 22 54 28"/></svg>',
+  bake: '<svg class="d" viewBox="0 0 100 100"><path d="M24 92 L42 60" style="stroke-width:4.5"/><path d="M42 60 C22 42 28 8 50 10 C72 12 64 46 42 60"/><path d="M42 60 C34 40 40 16 50 14 C60 16 54 42 42 60"/>' +
+    '<g transform="rotate(-40 70 62)"><rect x="52" y="54" width="38" height="14" rx="6"/><path d="M52 61 L42 61 M90 61 L100 61" style="stroke-width:4"/></g>' + heart(78, 18, 1.1, 'h') + '</svg>',
+  rail: '<svg class="d" viewBox="0 0 220 70"><path d="M30 8 L190 8"/><path d="M50 8 L50 50"/><path d="M44 50 L56 50 L55 62 Q50 66 45 62 Z"/>' +
+    '<path d="M80 8 L80 44"/><path d="M80 44 Q72 54 80 60 Q90 62 90 50 Z"/><path d="M110 8 L110 46"/><path d="M104 46 L116 46 L116 58 Q110 62 104 58 Z"/><path d="M106 50 L106 56 M110 50 L110 56 M114 50 L114 56" style="stroke-width:1.3"/>' +
+    '<path d="M145 8 L145 28"/><circle cx="145" cy="45" r="16"/><path d="M175 8 L175 40"/><path d="M170 40 Q175 30 180 40 L180 60 Q175 66 170 60 Z"/></svg>'
+};
+
+var ICON = { 'ארוחות בוקר': 'pan', 'מרקים': 'soup', 'סלטים': 'salad', 'עיקריות': 'mains', 'אפייה ומתוקים': 'bake' };
+var chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9.5l6 5.5 6-6"/></svg>';
+var srch = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4.5"/></svg>';
+var TAGI = { 'שלי': heart(0, 0, 1, 'h'), 'המצאתי': '<path d="M0 -7 L1.8 -2 L7 -1.5 L3 2 L4.3 7 L0 4.3 L-4.3 7 L-3 2 L-7 -1.5 L-1.8 -2 Z"/>', 'אספתי': '<path d="M-6 -4 L6 -4 L5 7 L-5 7 Z"/><path d="M-3 -4 Q-3 -8 0 -8 Q3 -8 3 -4"/>' };
+function ti(t) { return '<svg class="d" viewBox="-8 -9 16 17" style="stroke-width:1.5">' + TAGI[t] + '</svg>'; }
+function tag(t) { return '<span class="tag">' + ti(t) + t + '</span>'; }
+var check = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5 9.5-10"/></svg>';
+var miniHeart = '<svg class="d" viewBox="-8 -9 16 17">' + heart(0, 0, 1, 'h') + '<path d="' + HEART + '" style="stroke-width:1.2"/></svg>';
+var spoon = '<svg class="d" viewBox="0 0 30 30" style="stroke-width:1.6"><ellipse class="f" cx="15" cy="9" rx="5" ry="6.5"/><ellipse cx="15" cy="9" rx="5" ry="6.5"/><path d="M15 15.5 L15 28"/></svg>';
+
+if (S === 'home') {
+  var secs = [['ארוחות בוקר', 6], ['מרקים', 5], ['סלטים', 8],
+    ['עיקריות', 12, [['עוף', [['עוף בסילאן ולימון', 'אספתי'], ['שניצל אפוי בתנור', 'שלי']]], ['דגים', [['פילה סלמון בעשבי תיבול', 'המצאתי'], ['חריימה', 'אספתי']]], ['צמחוני', [['שקשוקה ירוקה', 'המצאתי']]]]],
+    ['אפייה ומתוקים', 9]];
+  var h = '<header class="cover"><span class="info">i</span><span class="art">' + ART.pot + '</span>' +
+    '<div class="logo">MyKitchen</div><div class="sub">Ayelet Assael Recipes</div></header>' +
+    '<div class="search">' + srch + '<span>חיפוש מתכון או מצרך</span></div>' +
+    '<div class="chips"><span class="chip on">הכל</span>' + ['שלי', 'המצאתי', 'אספתי'].map(function (c) { return '<span class="chip">' + ti(c) + c + '</span>'; }).join('') + '</div>' +
+    '<div class="toc-title">תוכן העניינים</div>';
+  secs.forEach(function (s) {
+    var open = !!s[2];
+    h += '<div class="sec' + (open ? ' open' : '') + '"><div class="sec-head"><span class="ic">' + ART[ICON[s[0]]] + '</span><span class="n">' + s[0] + '</span><span class="c">' + s[1] + '</span>' + chev + '</div>';
+    if (open) {
+      h += '<div class="sub-sec">';
+      s[2].forEach(function (sub) {
+        h += '<div class="sub-name">' + sub[0] + '</div>';
+        sub[1].forEach(function (r) { h += '<div class="row"><span class="t">' + r[0] + '</span>' + tag(r[1]) + '</div>'; });
+      });
+      h += '</div>';
+    }
+    h += '</div>';
+  });
+  h += '<span class="foot">' + ART.rail + '</span>';
+  document.getElementById('app').innerHTML = h;
+} else {
+  var ings = [['1', 'עוף שלם חתוך ל־8', 1], ['3 כפות', 'סילאן', 1], ['1', 'לימון, מיץ וגרידה', 0], ['4', 'שיני שום כתושות', 0], ['2 כפות', 'שמן זית', 0], ['1 כפית', 'פפריקה מתוקה', 0], ['', 'מלח ופלפל', 0]];
+  var steps = ['מערבבים בקערה סילאן, מיץ לימון, גרידה, שום, שמן זית ותבלינים.', 'משרים את העוף ברוטב לפחות שעה, או לילה במקרר.', 'מסדרים בתבנית עם העור למעלה ומכסים בנייר כסף.', 'אופים 45 דקות ב־180 מעלות, מסירים את הנייר ואופים עוד 20 דקות עד להשחמה.'];
+  var h = '<div class="bar"><span class="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>חזרה</span><span class="fs"><span>א</span><span>א</span></span></div>' +
+    '<div class="hero"><span class="ic">' + ART.mains + '</span><div class="crumb">עיקריות · עוף</div><h1>עוף בסילאן ולימון</h1>' +
+    '<div class="src">' + tag('אספתי') + '<span>·</span><span>מיכל, חברה מהעבודה</span></div>' +
+    '<p class="intro">מתכון שמיכל הביאה לארוחת שישי משותפת, ומאז הוא אצלנו קבוע.</p>' +
+    '<div class="scale"><span>÷2</span><span class="on">×1</span><span>×2</span></div></div>' +
+    '<h2>' + miniHeart + 'מצרכים</h2><div class="box">' +
+    ings.map(function (x) { return '<div class="ing' + (x[2] ? ' done' : '') + '"><span class="ck">' + (x[2] ? check : '') + '</span><span class="t">' + (x[0] ? '<span class="q">' + x[0] + '</span> ' : '') + x[1] + '</span></div>'; }).join('') +
+    '</div><h2>' + miniHeart + 'אופן ההכנה</h2><div class="box">' +
+    steps.map(function (x, i) { return '<div class="step' + (i === 1 ? ' cur' : '') + '"><span class="sn">' + (i + 1) + '</span><span>' + x + '</span></div>'; }).join('') +
+    '</div><div class="tip">' + spoon + '<span><b>טיפ</b>אפשר להחליף את הסילאן בדבש, ואת העוף בכרעיים בלבד.</span></div>';
+  document.getElementById('app').innerHTML = h;
+}
+</script>
+</body>
+</html>
