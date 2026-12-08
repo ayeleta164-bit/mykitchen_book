@@ -129,7 +129,7 @@
     var r = RECIPES[it.t];
     it.i = i; BY_TITLE[it.t] = it;
     it.nTitle = norm(it.t);
-    it.nBody = norm([it.sec, r.from || '', r.intro || '', r.story || ''].concat(r.ing || [], r.steps || [], r.tips || [], r.hag || []).join(' '));
+    it.nBody = norm([it.sec, r.from || '', r.intro || '', r.story || ''].concat(r.ing || [], r.steps || [], r.tips || [], r.hag || [], JSON.stringify(r.guide || '')).join(' '));
   });
   // חגים שמופיעים בספר, לפי סדר ההופעה
 
@@ -428,6 +428,16 @@
           return '<button class="step" data-i="' + i + '" aria-pressed="' + (marks.cur === i) + '"><span class="n">' + n + '</span><span class="text">' + tx(s) + '</span></button>';
         }) + '</section>';
     }
+    // דף הסבר: חלקים עם כותרת, שורות או טבלת תוויות
+    (r.guide || []).forEach(function (g) {
+      h += '<section class="block guide"><h2 class="small">' + esc(g.h) + WAVE + '</h2>';
+      if (g.items) h += '<ul class="g-list">' + g.items.map(function (t) { return '<li>' + tx(t) + '</li>'; }).join('') + '</ul>';
+      if (g.rows) h += '<div class="g-rows">' + g.rows.map(function (x) {
+        return '<div class="g-row"><span class="g-lab">' + esc(x[0]) + '</span><span class="g-val">' + tx(x[1]) +
+          (x[2] ? '<small>' + tx(x[2]) + '</small>' : '') + '</span></div>';
+      }).join('') + '</div>';
+      h += '</section>';
+    });
     if (r.tips && r.tips.length) {
       h += '<aside class="tip">' + BOX + '<div class="tip-in"><b>' + (r.tips.length > 1 ? 'טיפים' : 'טיפ') + '</b>' +
         r.tips.map(function (t) { return '<div class="text">' + tx(t) + '</div>'; }).join('') + '</div></aside>';
