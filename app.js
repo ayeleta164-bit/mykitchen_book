@@ -357,6 +357,7 @@
     });
   }
   function scaleLine(s, k) {
+    s = s.replace(/^(כ-)?(\d+(?:[.\/]\d+)?)\s*-\s*(?=\d)/, '$1$2–'); // טווח עם מקף רגיל (3-4)
     if (k === 1 || /^(תבנית|צנצנת)/.test(s) || /(^|\s)לכל(\s|$)/.test(s)) return null;
     var m = s.match(RE_NUM), a, b, rest, pre = '';
     if (m) {
