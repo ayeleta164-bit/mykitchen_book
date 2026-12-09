@@ -434,7 +434,7 @@
     if (r.intro) h += '<p class="intro">' + tx(r.intro) + '</p>';
     if (r.ing && r.ing.length) {
       var k = marks.k || 1;
-      h += '<section class="block"><div class="block-title"><h2>מצרכים' + WAVE + '</h2><button class="reset" id="reset-ing">איפוס</button></div>' +
+      h += '<section class="block ings"><div class="block-title"><h2>מצרכים' + WAVE + '</h2><button class="reset" id="reset-ing">איפוס</button></div>' +
         '<div class="qty" role="group" aria-label="כמות">' + qtyBar(k) + '</div>' +
         listItems(r.ing, function (s, i) {
           return '<button class="ing" data-i="' + i + '" aria-pressed="' + !!marks.chk[i] + '">' + checkCircle() + '<span class="label">' + ingLabel(s, k) + '</span></button>';
