@@ -271,6 +271,8 @@
   var WORDQ = { 'חצי': 0.5, 'רבע': 0.25, 'שמינית': 0.125, 'שתי': 2, 'שני': 2 };
   var NUM = '(\\d+(?:\\.\\d+)?|\\d+\\/\\d+)(?:\\s+(וחצי|ורבע))?';
   var RE_NUM = new RegExp('^(כ-)?' + NUM + '(?:\\s*–\\s*' + NUM + ')?(?=\\s|$)');
+  // לצביעה בלבד: גם טווח עם מקף רגיל (4-5) וגם ״1 או 2״ נצבעים כולם
+  var RE_LEAD = new RegExp('^(כ-)?' + NUM + '(?:\\s*[-–]\\s*' + NUM + '|\\s+או\\s+' + NUM + ')?(?=\\s|$)');
   function val(n, extra) {
     var v = n.indexOf('/') > 0 ? (+n.split('/')[0]) / (+n.split('/')[1]) : +n;
     return v + (extra === 'וחצי' ? 0.5 : extra === 'ורבע' ? 0.25 : 0);
@@ -403,7 +405,7 @@
   function ingLabel(s, k) {
     if (k === 1) {
       // בכמות המקורית: רק צובעים את המספר שבתחילת השורה, בלי לשנות את הכתיב
-      var m = s.match(RE_NUM) || s.match(/^(חצי|רבע|שמינית)(?=\s)/);
+      var m = s.match(RE_LEAD) || s.match(/^(חצי|רבע|שמינית)(?=\s)/);
       return m ? '<span class="qn">' + tx(m[0]) + '</span>' + tx(s.slice(m[0].length)) : tx(s);
     }
     var r = scaleLine(s, k);
