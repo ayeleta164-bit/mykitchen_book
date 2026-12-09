@@ -387,8 +387,25 @@
       '<button class="qty-btn' + (k > 1 ? ' on' : '') + '" data-d="1" aria-label="כפול מהכמות" aria-pressed="' + (k > 1) + '"' + (i === KS.length - 1 ? ' disabled' : '') + '>' + pill(60, 36) + '<span dir="ltr">×2</span></button>' +
       (k === 1 ? '' : '<button class="qty-reset" aria-label="חזרה לכמות המקורית">' + CIRCLE + UNDO + '</button>');
   }
+  // כמות בסוגריים בתוך שלב: [[1.5 כוסות]] מוצג כ־(1.5 כוסות) ומשתנה עם ÷2 / ×2
+  function stepText(s, k) {
+    // מפרקים לפני tx, כדי שטווח כמו 2-3 יגיע לחישוב כמו שהוא
+    return s.split(/\[\[(.+?)\]\]/).map(function (part, n) {
+      if (n % 2 === 0) return tx(part);
+      var q = part.replace(/(\d)\s*-\s*(\d)/, '$1–$2');
+      // מספר בלי יחידה (״2״): מוסיפים מילה זמנית כדי שהחישוב יעבוד, ומורידים אותה
+      var bare = !/\s/.test(q.trim()), r = k === 1 ? null : scaleLine(bare ? q + ' \u0003' : q, k);
+      if (r && bare) r = r.replace(/\s*\u0003/, '');
+      return '<span class="sq">(' + (r ? tx(r).replace(/\u0001/g, '<b class="scaled">').replace(/\u0002/g, '</b>') : tx(part)) + ')</span>';
+    }).join('');
+  }
   function ingLabel(s, k) {
-    var r = k === 1 ? null : scaleLine(s, k);
+    if (k === 1) {
+      // בכמות המקורית: רק צובעים את המספר שבתחילת השורה, בלי לשנות את הכתיב
+      var m = s.match(RE_NUM) || s.match(/^(חצי|רבע|שמינית)(?=\s)/);
+      return m ? '<span class="qn">' + tx(m[0]) + '</span>' + tx(s.slice(m[0].length)) : tx(s);
+    }
+    var r = scaleLine(s, k);
     return r ? tx(r).replace(/\u0001/g, '<b class="scaled">').replace(/\u0002/g, '</b>') : tx(s);
   }
 
@@ -425,7 +442,7 @@
     if (r.steps && r.steps.length) {
       h += '<section class="block"><div class="block-title"><h2>אופן ההכנה' + WAVE + '</h2><button class="reset" id="reset-step">איפוס</button></div>' +
         listItems(r.steps, function (s, i, n) {
-          return '<button class="step" data-i="' + i + '" aria-pressed="' + (marks.cur === i) + '"><span class="n">' + n + '</span><span class="text">' + tx(s) + '</span></button>';
+          return '<button class="step" data-i="' + i + '" aria-pressed="' + (marks.cur === i) + '"><span class="n">' + n + '</span><span class="text">' + stepText(s, marks.k || 1) + '</span></button>';
         }) + '</section>';
     }
     // דף הסבר: חלקים עם כותרת, שורות או טבלת תוויות
@@ -467,6 +484,7 @@
         app.querySelector('.qty').innerHTML = qtyBar(marks.k);
         var nf = focusD && app.querySelector('.qty-btn[data-d="' + focusD + '"]'); if (nf && !nf.disabled) nf.focus();
         app.querySelectorAll('.ing').forEach(function (x) { x.querySelector('.label').innerHTML = ingLabel(r.ing[+x.getAttribute('data-i')], marks.k); });
+        app.querySelectorAll('.step').forEach(function (x) { x.querySelector('.text').innerHTML = stepText(r.steps[+x.getAttribute('data-i')], marks.k); });
         return;
       }
       var rs = e.target.closest('.reset');
